@@ -1,0 +1,83 @@
+---
+import Logo from './Logo.astro';
+import { nav } from '../config/site';
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path.startsWith(href);
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__brand" aria-label="Signal Ridge IT, home">
+      <Logo variant="dark" />
+    </a>
+
+    <nav class="nav-desktop" aria-label="Main">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a href="/free-it-check/" class="btn btn--cta btn--sm">Free IT Check</a>
+    </nav>
+
+    <!-- CSS-only mobile menu: no JavaScript needed -->
+    <details class="nav-mobile">
+      <summary>
+        <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="visually-hidden">Menu</span>
+      </summary>
+      <nav aria-label="Main (mobile)">
+        <ul>
+          {nav.map((item) => (
+            <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          ))}
+        </ul>
+        <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(11 26 42 / 96%);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--sr-slate-line);
+  }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; min-height: 72px; }
+  .site-header__brand { text-decoration: none; display: inline-flex; }
+
+  .nav-desktop { display: none; align-items: center; gap: 2rem; }
+  .nav-desktop ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .nav-desktop a:not(.btn), .nav-mobile li a {
+    color: var(--sr-text-on-dark); text-decoration: none; font-weight: 500;
+  }
+  .nav-desktop a:not(.btn) { padding-block: 0.4rem; border-bottom: 2px solid transparent; }
+  .nav-desktop a:not(.btn):hover, .nav-desktop a[aria-current='page'] { border-bottom-color: var(--sr-signal-teal); color: var(--sr-white); }
+  .btn--sm { min-height: 42px; padding: 0.55rem 1.15rem; font-size: 0.95rem; }
+
+  .nav-mobile summary {
+    list-style: none; cursor: pointer; width: 48px; height: 48px;
+    display: grid; place-items: center; border-radius: var(--sr-radius-sm);
+  }
+  .nav-mobile summary::-webkit-details-marker { display: none; }
+  .burger { display: grid; gap: 5px; width: 24px; }
+  .burger span { height: 2px; background: var(--sr-text-on-dark); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .nav-mobile[open] .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-mobile[open] .burger span:nth-child(2) { opacity: 0; }
+  .nav-mobile[open] .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-mobile nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    background: var(--sr-ridge-night); border-bottom: 1px solid var(--sr-slate-line);
+    padding: 0.5rem var(--sr-gutter) 1.75rem;
+  }
+  .nav-mobile ul { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+  .nav-mobile li a { display: block; padding: 0.85rem 0; font-size: 1.125rem; border-bottom: 1px solid var(--sr-slate-line); }
+  .nav-mobile li a[aria-current='page'] { color: var(--sr-signal-teal); }
+  .nav-mobile .btn { width: 100%; }
+
+  @media (min-width: 960px) {
+    .nav-desktop { display: flex; }
+    .nav-mobile { display: none; }
+  }
+</style>

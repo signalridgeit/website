@@ -1,0 +1,76 @@
+---
+/**
+ * Photo slot. Pass `image` (an imported file from src/assets/photos) to show a
+ * real, optimized photo. Without it, a clearly marked branded placeholder
+ * renders instead, labelled with the shot we need (see docs/PHOTO-SHOTLIST.md).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  image?: ImageMetadata;
+  alt: string;
+  label: string;                                   // shot description shown on the placeholder
+  ratio?: '16x9' | '4x3' | '3x2' | '1x1' | '4x5';  // aspect ratio
+  fill?: boolean;                                  // cover the positioned parent (hero backgrounds)
+  eager?: boolean;                                 // above-the-fold images
+  sizes?: string;
+  focus?: 'center' | 'left' | 'right' | 'top';  // which part of the photo to keep when cropped
+  class?: string;
+}
+const {
+  image, alt, label, ratio = '4x3', fill = false, eager = false,
+  sizes = '(min-width: 1200px) 600px, 100vw', focus = 'center', class: className,
+} = Astro.props;
+const widths = image ? [480, 800, 1200, 1600, 2000].filter((w) => w <= image.width) : [];
+---
+<figure class:list={['photo', fill ? 'photo--fill' : `r-${ratio}`, className]}>
+  {image ? (
+    <Image
+      src={image}
+      alt={alt}
+      widths={widths.length ? widths : [image.width]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      fetchpriority={eager ? 'high' : 'auto'}
+      class={`photo__img focus-${focus}`}
+    />
+  ) : (
+    <div class="photo__ph" role="img" aria-label={`Photo placeholder: ${alt}`}>
+      <svg class="photo__ridge" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="0,110 70,62 120,88 210,30 300,82 340,66 400,96" fill="none" stroke="#2BD4A4" stroke-opacity="0.35" stroke-width="2" vector-effect="non-scaling-stroke" />
+        <polyline points="0,118 90,84 150,100 240,58 330,98 400,80" fill="none" stroke="#B8C6D3" stroke-opacity="0.18" stroke-width="2" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="photo__tag">[PHOTO]</span>
+      <span class="photo__label">{label}</span>
+    </div>
+  )}
+</figure>
+
+<style>
+  .photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--sr-radius-lg); background: var(--sr-slate); }
+  .r-16x9 { aspect-ratio: 16 / 9; }
+  .r-4x3 { aspect-ratio: 4 / 3; }
+  .r-3x2 { aspect-ratio: 3 / 2; }
+  .r-1x1 { aspect-ratio: 1 / 1; }
+  .r-4x5 { aspect-ratio: 4 / 5; }
+  .photo--fill { position: absolute; inset: 0; border-radius: 0; }
+  .photo__img { width: 100%; height: 100%; object-fit: cover; }
+  .focus-left { object-position: 25% center; }
+  .focus-right { object-position: 75% center; }
+  .focus-top { object-position: center 25%; }
+  .photo__ph {
+    position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end;
+    gap: 0.35rem; padding: clamp(1rem, 3vw, 1.75rem);
+    background:
+      radial-gradient(120% 90% at 85% 10%, rgb(43 212 164 / 16%), transparent 55%),
+      linear-gradient(150deg, #1A3350 0%, var(--sr-slate) 45%, var(--sr-ridge-night) 100%);
+  }
+  .photo--fill .photo__ph { justify-content: flex-end; align-items: flex-end; text-align: right; }
+  .photo__ridge { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 45%; }
+  .photo__tag {
+    position: relative; font-family: var(--sr-font-heading); font-weight: 600; font-size: 0.75rem;
+    letter-spacing: 0.14em; color: var(--sr-beacon-amber);
+  }
+  .photo__label { position: relative; color: var(--sr-muted-on-dark); font-size: 0.875rem; line-height: 1.4; max-width: 34ch; }
+</style>

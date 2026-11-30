@@ -1,0 +1,377 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../config/site';
+
+import heroImg from '../assets/photos/hero-consultant-client.jpg';
+import secureImg from '../assets/photos/secure-engineer-client.jpg';
+import steadyImg from '../assets/photos/steady-helpdesk-headset.jpg';
+import smartImg from '../assets/photos/smart-colleagues-screens.jpg';
+import remoteImg from '../assets/photos/remote-video-session.jpg';
+import happyImg from '../assets/photos/remote-happy-user.jpg';
+import whyImg from '../assets/photos/why-team-laptop.jpg';
+import aiImg from '../assets/photos/ai-engineer-laptop.jpg';
+import officeImg from '../assets/photos/who-professional-office.jpg';
+import nonprofitImg from '../assets/photos/who-nonprofit-team.jpg';
+import growingImg from '../assets/photos/who-growing-business.jpg';
+import hybridImg from '../assets/photos/who-hybrid-video-call.jpg';
+import ctaImg from '../assets/photos/cta-handshake.jpg';
+
+/*
+ * PHOTOS: royalty-free stock from Unsplash (credits in docs/PHOTO-CREDITS.md).
+ * A <Photo> without `image` shows a labelled placeholder. Shot list: docs/PHOTO-SHOTLIST.md
+ */
+
+const groups = [
+  {
+    id: 'secure',
+    name: 'Secure',
+    summary: 'Layered protection that is set up properly, checked often, and explained clearly.',
+    items: ['Endpoint detection and response (EDR)', 'MFA and Conditional Access', 'Microsoft 365 hardening', 'Email security', 'Backups that are actually tested'],
+    photo: { image: secureImg, alt: 'Two colleagues smiling as they review something on a laptop together', label: 'Engineer and client reviewing Microsoft 365 security settings together on a laptop' },
+  },
+  {
+    id: 'steady',
+    name: 'Steady',
+    summary: 'The everyday IT that keeps people working, handled before it becomes a problem.',
+    items: ['Remote help desk', 'Proactive monitoring and alerting', 'Patching and updates', 'Onboarding and offboarding', 'Vendor management'],
+    photo: { image: steadyImg, alt: 'A smiling support specialist wearing a headset at her computer', label: 'Friendly help-desk technician with headset on a remote support call' },
+  },
+  {
+    id: 'smart',
+    name: 'Smart',
+    summary: 'AI-assisted automation that speeds things up, with a human in charge of every decision that matters.',
+    items: ['AI-assisted ticket triage', 'Self-healing fix scripts', 'Plain-English monthly reports', 'An engineer reviews the work'],
+    photo: { image: smartImg, alt: 'Two colleagues reviewing work together at a computer screen', label: 'Two colleagues reviewing an automation dashboard on a wall screen' },
+  },
+];
+
+const commitments = [
+  { title: 'Security first', text: 'Every environment starts from a hardened baseline, not an afterthought.' },
+  { title: 'Remote-first, fast', text: 'Most issues are fixed over a secure remote session, without waiting for a truck roll.' },
+  { title: 'Plain English', text: 'Clear monthly reports that tell you what we did, what we found, and what is next.' },
+  { title: 'Accountable', text: 'Real engineers own the outcome. Automation assists; people decide.' },
+];
+
+const steps = [
+  { n: '01', title: 'Free IT Check', text: 'We review your security, backups, Microsoft 365 and devices, then walk you through what we found.' },
+  { n: '02', title: 'Stabilize and secure', text: 'We fix the urgent gaps first, roll out our security baseline, and document your environment.' },
+  { n: '03', title: 'Run and monitor', text: 'Help desk, monitoring, patching and backups run every day, with automation handling the routine work.' },
+  { n: '04', title: 'Report and improve', text: 'Each month you get a plain-English report and a short list of recommended next steps.' },
+];
+
+const audiences = [
+  { title: 'Professional offices', text: 'Law, accounting, engineering and consulting firms that cannot afford downtime.', photo: 'Small professional office team meeting around a table with laptops', image: officeImg },
+  { title: 'Nonprofits and associations', text: 'Lean teams that need dependable IT and sensible security on a careful budget.', photo: 'A team meeting around a conference table with laptops', image: nonprofitImg },
+  { title: 'Growing businesses', text: 'Organizations that have outgrown "the person who is good with computers".', photo: 'Two coworkers celebrating a win together at an office desk', image: growingImg },
+  { title: 'Multi-site and hybrid teams', text: 'People working across offices and home, who need the same support everywhere.', photo: 'A remote employee joining a video call from a laptop', image: hybridImg },
+];
+---
+<Base title={site.name}>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <Photo
+      fill
+      eager
+      image={heroImg}
+      focus="right"
+      sizes="100vw"
+      alt="A consultant meeting with a client at a table with a laptop"
+      label="Hero: consultant and small-business client talking at a conference table, warm natural light, laptop open"
+    />
+    <div class="hero__shade" aria-hidden="true"></div>
+    <div class="container hero__inner on-dark">
+      <p class="eyebrow">Managed IT for Southern Maryland and the DMV</p>
+      <h1 id="hero-title">Clear signal.<br /><span class="accent">Solid ground.</span></h1>
+      <p class="lede">
+        Security-first managed IT for small and mid-sized organizations. Remote help desk, monitoring,
+        Microsoft 365 and managed security, with AI-assisted automation and a real engineer in charge.
+      </p>
+      <div class="btn-row">
+        <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="/services/" class="btn btn--ghost-dark">Explore services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMITMENTS -->
+  <section class="commitments" aria-label="What you can expect">
+    <div class="container">
+      <ul class="commitments__grid">
+        {commitments.map((c) => (
+          <li>
+            <h2 class="commitments__title">{c.title}</h2>
+            <p>{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICE GROUPS -->
+  <section class="section" aria-labelledby="services-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">What we do</p>
+        <h2 id="services-title">Secure. Steady. Smart.</h2>
+        <p class="lede">Three service groups that work together, so you get one accountable partner instead of a patchwork of vendors.</p>
+      </div>
+      <div class="cards">
+        {groups.map((g) => (
+          <article class="card" id={g.id}>
+            <Photo image={g.photo.image} alt={g.photo.alt} label={g.photo.label} ratio="3x2" sizes="(min-width: 1024px) 380px, 100vw" class="card__photo" />
+            <div class="card__body">
+              <h3><span class="card__mark" aria-hidden="true"></span>{g.name}</h3>
+              <p>{g.summary}</p>
+              <ul class="checks">
+                {g.items.map((i) => <li>{i}</li>)}
+              </ul>
+              <a class="text-link" href={`/services/#${g.id}`}>More about {g.name} <span aria-hidden="true">&rarr;</span><span class="visually-hidden"> services</span></a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- REMOTE-FIRST SPLIT -->
+  <section class="section section--mist" aria-labelledby="remote-title">
+    <div class="container split">
+      <div class="split__media mosaic">
+        <Photo image={remoteImg} alt="A man at his laptop on a video call with a colleague" label="Technician at dual monitors on a secure remote session, client visible on video" ratio="4x5" sizes="(min-width: 1024px) 340px, 60vw" class="mosaic__a" />
+        <Photo image={happyImg} alt="An office worker smiling at her computer" label="Office worker at their desk, relieved and smiling after a quick fix" ratio="1x1" sizes="(min-width: 1024px) 260px, 45vw" class="mosaic__b" />
+      </div>
+      <div class="split__text">
+        <p class="eyebrow">How support works</p>
+        <h2 id="remote-title">Local knowledge. Remote-first speed.</h2>
+        <p class="lede">Most IT problems do not need someone in a car. We fix them over a secure remote session, often while you are still on the phone.</p>
+        <ul class="checks">
+          <li>Reach us by phone, email or portal during <span class="ph">{site.supportHours}</span></li>
+          <li>Response targets: <span class="ph">{site.responseTime}</span></li>
+          <li>Automated monitoring and alerting, so many issues are spotted before you notice them</li>
+          <li>On-site help is available when it is truly needed, billed separately and agreed in advance</li>
+        </ul>
+        <a class="btn btn--primary" href="/services/">See what is included <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW WE WORK -->
+  <section class="section" aria-labelledby="how-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">How we work</p>
+        <h2 id="how-title">A calm, predictable path from day one.</h2>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class="step">
+            <span class="step__n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- WHY SECURITY-FIRST -->
+  <section class="section section--dark" aria-labelledby="why-title">
+    <div class="container split split--reverse">
+      <div class="split__text">
+        <p class="eyebrow">Why security-first</p>
+        <h2 id="why-title">Security is not an add-on. It is how we build everything.</h2>
+        <p class="lede">Most small organizations are not targeted because of who they are. They are caught by gaps that nobody had time to close. We close them methodically, then keep them closed.</p>
+        <ul class="checks checks--dark">
+          <li>Multi-factor sign-in and Conditional Access on every account</li>
+          <li>Managed endpoint protection on every device we support</li>
+          <li>Microsoft 365 configured to a documented, hardened baseline</li>
+          <li>Backups that we restore-test, not just schedule</li>
+          <li>Least-privilege access for our own engineers, too</li>
+        </ul>
+        <a class="btn btn--ghost-dark" href="/security/">Read our security approach <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="split__media">
+        <Photo image={whyImg} alt="Three colleagues working through something together on a laptop" label="Two engineers at a desk reviewing a security monitoring dashboard, calm and focused" ratio="4x5" sizes="(min-width: 1024px) 520px, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- AI WITH A HUMAN IN CHARGE -->
+  <section class="section" aria-labelledby="ai-title">
+    <div class="container split">
+      <div class="split__media">
+        <Photo image={aiImg} alt="A man working on a laptop at his desk in a bright office" label="Engineer at a laptop reviewing and approving an automated fix; screen content soft-focus" ratio="4x3" sizes="(min-width: 1024px) 560px, 100vw" />
+      </div>
+      <div class="split__text">
+        <p class="eyebrow">Smart automation</p>
+        <h2 id="ai-title">AI does the busywork. People stay in charge.</h2>
+        <p class="lede">We use AI-assisted tools to sort tickets, spot patterns and run routine fixes faster. Every automated action is logged, and anything that affects your people or data is reviewed by an engineer first.</p>
+        <div class="ai-points">
+          <div>
+            <h3>Faster triage</h3>
+            <p>Tickets are categorized and routed in moments, so the right engineer picks them up sooner.</p>
+          </div>
+          <div>
+            <h3>Self-healing fixes</h3>
+            <p>Common problems, like a stuck service or a full disk, are fixed automatically and reported.</p>
+          </div>
+          <div>
+            <h3>Clear reporting</h3>
+            <p>Monthly reports written in plain English, checked by a person before they reach you.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE HELP -->
+  <section class="section section--mist" aria-labelledby="who-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Who we help</p>
+        <h2 id="who-title">Built for small and mid-sized teams.</h2>
+        <p class="lede">Organizations across {site.serviceArea}, including <span class="ph">{site.serviceCounties}</span>. <span class="ph">[CONFIRM TARGET INDUSTRIES]</span></p>
+      </div>
+      <ul class="tiles">
+        {audiences.map((a) => (
+          <li class="tile">
+            <Photo image={a.image} alt={a.photo} label={a.photo} ratio="4x3" sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" />
+            <h3>{a.title}</h3>
+            <p>{a.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="section" aria-labelledby="founder-title">
+    <div class="container founder">
+      <Photo alt={`${site.founder.name}, founder of Signal Ridge IT`} label="Headshot: Imhotep Yakub, natural light, business casual" ratio="4x5" sizes="(min-width: 1024px) 380px, 80vw" class="founder__photo" />
+      <div>
+        <p class="eyebrow">Why Signal Ridge exists</p>
+        <h2 id="founder-title">An engineer who has been on your side of the ticket.</h2>
+        <p class="lede">
+          {site.founder.name} spent years as an MSP engineer in the DMV, at firms including Dataprise, Optimal Networks
+          and Kesem Technology. Signal Ridge IT is the managed service he wanted to offer: security-first, honest about
+          what is included, and run by people who explain things clearly.
+        </p>
+        <p><span class="ph">[SHORT BIO AND PERSONAL NOTE FROM IMHOTEP: 2–3 sentences]</span></p>
+        <p><span class="ph">[CREDENTIALS TO DISPLAY, IF ANY]</span></p>
+        <a class="text-link" href="/about/">More about us <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <Photo fill image={ctaImg} sizes="100vw" alt="Two people shaking hands in an office" label="Consultant and client shaking hands at the end of a meeting, modern office" />
+    <div class="cta__shade" aria-hidden="true"></div>
+    <div class="container cta__inner on-dark">
+      <p class="eyebrow">Free IT Check</p>
+      <h2 id="cta-title">Find out where you stand. No cost, no pressure.</h2>
+      <p class="lede">We will review your security, backups and Microsoft 365 setup, then give you a short, plain-English summary of what is working and what to fix first.</p>
+      <div class="btn-row">
+        <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="/contact/" class="btn btn--ghost-dark">Talk to an engineer</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; isolation: isolate; min-height: min(88vh, 820px); display: flex; align-items: center; overflow: hidden; background: var(--sr-ridge-night); }
+  .hero__shade, .cta__shade {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(90deg, rgb(11 26 42 / 94%) 0%, rgb(11 26 42 / 82%) 45%, rgb(11 26 42 / 30%) 100%);
+  }
+  .hero__inner, .cta__inner { position: relative; z-index: 1; padding-block: clamp(5rem, 12vw, 9rem); }
+  .hero h1 { color: var(--sr-white); max-width: 14ch; }
+  .hero .accent { color: var(--sr-signal-teal); }
+  .hero .lede { margin-bottom: 2rem; color: var(--sr-text-on-dark); }
+  @media (max-width: 720px) {
+    .hero__shade { background: linear-gradient(180deg, rgb(11 26 42 / 80%) 0%, rgb(11 26 42 / 94%) 60%); }
+  }
+
+  /* Commitments strip */
+  .commitments { background: var(--sr-slate); color: var(--sr-muted-on-dark); border-top: 3px solid var(--sr-signal-teal); }
+  .commitments__grid { list-style: none; margin: 0; padding: 2.5rem 0; display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .commitments__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .commitments__grid { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } }
+  .commitments__title { font-size: 1.125rem; color: var(--sr-white); margin-bottom: 0.4rem; }
+  .commitments p { margin: 0; font-size: 0.9688rem; }
+
+  .section-head { max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+
+  /* Service cards */
+  .cards { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: var(--sr-white); border: 1px solid var(--sr-border-light); border-radius: var(--sr-radius-lg);
+    overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--sr-shadow);
+    transition: box-shadow .25s, transform .25s; scroll-margin-top: 96px;
+  }
+  .card:hover { box-shadow: var(--sr-shadow-lg); transform: translateY(-3px); }
+  .card :global(.card__photo) { border-radius: 0; }
+  .card__body { padding: 1.75rem; display: flex; flex-direction: column; flex: 1; }
+  .card__body p { color: var(--sr-muted-on-light); }
+  .card__body .text-link { margin-top: auto; }
+  .card h3 { font-size: 1.625rem; display: flex; align-items: center; gap: 0.6rem; }
+  .card__mark { width: 12px; height: 12px; border-radius: 50%; background: var(--sr-deep-teal); box-shadow: 0 0 0 5px rgb(11 122 94 / 15%); }
+
+  .checks { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.55rem; }
+  .checks li { position: relative; padding-left: 1.75rem; }
+  .checks li::before {
+    content: ""; position: absolute; left: 0; top: 0.5em; width: 14px; height: 8px;
+    border-left: 2.5px solid var(--sr-deep-teal); border-bottom: 2.5px solid var(--sr-deep-teal);
+    transform: rotate(-45deg);
+  }
+  .checks--dark li::before { border-color: var(--sr-signal-teal); }
+
+  /* Split layouts */
+  .split { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 1024px) {
+    .split { grid-template-columns: 1fr 1fr; }
+    .split--reverse .split__media { order: 2; }
+  }
+  .split__text .btn { margin-top: 0.5rem; }
+
+  .mosaic { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
+  .mosaic :global(.mosaic__a) { grid-column: 1 / 10; grid-row: 1; box-shadow: var(--sr-shadow-lg); }
+  .mosaic :global(.mosaic__b) { grid-column: 7 / 13; grid-row: 1; margin-bottom: -2.5rem; border: 6px solid var(--sr-mist); box-shadow: var(--sr-shadow-lg); }
+
+  /* Steps */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: 1fr; counter-reset: none; }
+  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step { padding: 1.75rem 1.5rem; border-top: 3px solid var(--sr-deep-teal); background: var(--sr-mist); border-radius: 0 0 var(--sr-radius-md) var(--sr-radius-md); }
+  .step__n { display: block; font-family: var(--sr-font-heading); font-weight: 700; font-size: 2.25rem; color: var(--sr-deep-teal); line-height: 1; margin-bottom: 1rem; }
+  .step p { color: var(--sr-muted-on-light); margin: 0; }
+
+  /* AI points */
+  .ai-points { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
+  @media (min-width: 640px) { .ai-points { grid-template-columns: repeat(3, 1fr); } }
+  .ai-points > div { border-left: 3px solid var(--sr-deep-teal); padding-left: 1rem; }
+  .ai-points h3 { font-size: 1.0625rem; margin-bottom: 0.35rem; }
+  .ai-points p { font-size: 0.9375rem; color: var(--sr-muted-on-light); margin: 0; }
+
+  /* Audience tiles */
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tile h3 { margin: 1.1rem 0 0.4rem; font-size: 1.1875rem; }
+  .tile p { color: var(--sr-muted-on-light); font-size: 0.9688rem; margin: 0; }
+
+  /* Founder */
+  .founder { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; grid-template-columns: 1fr; }
+  @media (min-width: 900px) { .founder { grid-template-columns: 5fr 7fr; } }
+  .founder :global(.founder__photo) { max-width: 420px; box-shadow: var(--sr-shadow-lg); }
+
+  /* CTA band */
+  .cta { position: relative; isolation: isolate; overflow: hidden; background: var(--sr-ridge-night); }
+  .cta__shade { background: linear-gradient(90deg, rgb(11 26 42 / 95%) 0%, rgb(11 26 42 / 85%) 55%, rgb(11 26 42 / 55%) 100%); }
+  .cta h2 { color: var(--sr-white); max-width: 18ch; }
+  .cta .lede { margin-bottom: 2rem; }
+</style>

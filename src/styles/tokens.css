@@ -1,0 +1,31 @@
+/* Signal Ridge IT brand tokens v1 (from brand kit) + site-level tokens */
+:root {
+  --sr-ridge-night: #0B1A2A;  /* primary dark ground; text on light */
+  --sr-slate: #14283D;        /* cards/panels on dark */
+  --sr-slate-line: #1E3650;   /* dividers on dark */
+  --sr-signal-teal: #2BD4A4;  /* brand accent - dark backgrounds only */
+  --sr-deep-teal: #0B7A5E;    /* links/buttons on light (AA) */
+  --sr-deep-teal-hover: #096650;
+  --sr-beacon-amber: #F5A524; /* calls to action & alerts, sparingly */
+  --sr-beacon-amber-hover: #E0941A;
+  --sr-mist: #F4F7FA;         /* light ground */
+  --sr-white: #FFFFFF;
+  --sr-border-light: #D5DEE7;
+  --sr-text-on-dark: #E8EEF3;
+  --sr-muted-on-dark: #B8C6D3;
+  --sr-muted-on-light: #4F5F70;
+
+  --sr-font-heading: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --sr-font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+
+  --sr-radius-sm: 8px;
+  --sr-radius-md: 12px;
+  --sr-radius-lg: 16px;
+
+  /* Layout */
+  --sr-container: 1200px;
+  --sr-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --sr-section-y: clamp(4rem, 9vw, 7.5rem);
+  --sr-shadow: 0 1px 2px rgb(11 26 42 / 6%), 0 8px 24px rgb(11 26 42 / 8%);
+  --sr-shadow-lg: 0 2px 4px rgb(11 26 42 / 6%), 0 18px 48px rgb(11 26 42 / 14%);
+}

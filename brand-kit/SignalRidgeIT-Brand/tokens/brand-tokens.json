@@ -1,0 +1,25 @@
+{
+  "color": {
+    "ridgeNight": "#0B1A2A",
+    "slate": "#14283D",
+    "slateLine": "#1E3650",
+    "signalTeal": "#2BD4A4",
+    "deepTeal": "#0B7A5E",
+    "beaconAmber": "#F5A524",
+    "mist": "#F4F7FA",
+    "white": "#FFFFFF",
+    "borderLight": "#D5DEE7",
+    "textOnDark": "#E8EEF3",
+    "mutedOnDark": "#B8C6D3",
+    "mutedOnLight": "#4F5F70"
+  },
+  "font": {
+    "heading": "Space Grotesk",
+    "body": "Inter"
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16
+  }
+}

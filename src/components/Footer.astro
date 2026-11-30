@@ -1,0 +1,79 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <Logo variant="dark" />
+        <p class="site-footer__tag">{site.tagline}<br />{site.secondaryTagline}</p>
+        <p class="site-footer__small">Security-first managed IT for small and mid-sized organizations in {site.serviceArea}.</p>
+      </div>
+
+      <nav aria-label="Services">
+        <h2 class="site-footer__h">Services</h2>
+        <ul>
+          <li><a href="/services/#secure">Secure</a></li>
+          <li><a href="/services/#steady">Steady</a></li>
+          <li><a href="/services/#smart">Smart</a></li>
+          <li><a href="/free-it-check/">Free IT Check</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Company">
+        <h2 class="site-footer__h">Company</h2>
+        <ul>
+          <li><a href="/security/">Our security approach</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="site-footer__h">Get in touch</h2>
+        <ul class="site-footer__contact">
+          <li>
+            {site.phoneHref
+              ? <a href={site.phoneHref}>{site.phone}</a>
+              : <span class="ph">{site.phone}</span>}
+          </li>
+          <li><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>
+          <li><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a></li>
+          <li><span class="ph">{site.supportHours}</span></li>
+          <li>Serving <span class="ph">{site.serviceCounties}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <p>&copy; {year} {site.legalName}. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--sr-ridge-night); color: var(--sr-muted-on-dark); padding-block: 4.5rem 2rem; border-top: 1px solid var(--sr-slate-line); }
+  .site-footer a { color: var(--sr-text-on-dark); text-decoration: none; }
+  .site-footer a:hover { color: var(--sr-signal-teal); text-decoration: underline; }
+  .site-footer__grid { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .site-footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1.4fr; } }
+  .site-footer__tag { margin-top: 1.25rem; color: var(--sr-text-on-dark); font-family: var(--sr-font-heading); font-weight: 600; }
+  .site-footer__small { font-size: 0.9375rem; max-width: 36ch; }
+  .site-footer__h { font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sr-signal-teal); margin-bottom: 1rem; }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .site-footer__contact { font-size: 0.9375rem; }
+  .site-footer .ph { color: var(--sr-text-on-dark); }
+  .site-footer__base {
+    margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--sr-slate-line);
+    display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: 0.875rem;
+  }
+  .site-footer__base p { margin: 0; }
+  .site-footer__base ul { display: flex; gap: 1.5rem; }
+</style>
