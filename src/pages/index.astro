@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
+import { plan } from '../config/offer';
 
 import heroImg from '../assets/photos/hero-consultant-client.jpg';
 import secureImg from '../assets/photos/secure-engineer-client.jpg';
@@ -26,45 +27,45 @@ const groups = [
   {
     id: 'secure',
     name: 'Secure',
-    summary: 'Layered protection that is set up properly, checked often, and explained clearly.',
-    items: ['Endpoint detection and response (EDR)', 'MFA and Conditional Access', 'Microsoft 365 hardening', 'Email security', 'Backups that are actually tested'],
+    summary: 'Security is in every plan, never an add-on. Every client starts from the same hardened baseline.',
+    items: ['Endpoint protection with managed detection and response', 'MFA and Conditional Access on every account', 'Email and DNS filtering', 'Backups with monthly restore tests', 'Security awareness training'],
     photo: { image: secureImg, alt: 'Two colleagues smiling as they review something on a laptop together', label: 'Engineer and client reviewing Microsoft 365 security settings together on a laptop' },
   },
   {
     id: 'steady',
     name: 'Steady',
-    summary: 'The everyday IT that keeps people working, handled before it becomes a problem.',
-    items: ['Remote help desk', 'Proactive monitoring and alerting', 'Patching and updates', 'Onboarding and offboarding', 'Vendor management'],
+    summary: 'Fast, friendly help from a North America-based team that already knows your setup.',
+    items: ['Unlimited remote help desk', 'Microsoft 365 and Google Workspace administration', 'Monitoring and patching', 'Adding and removing staff', 'We deal with your vendors'],
     photo: { image: steadyImg, alt: 'A smiling support specialist wearing a headset at her computer', label: 'Friendly help-desk technician with headset on a remote support call' },
   },
   {
     id: 'smart',
     name: 'Smart',
-    summary: 'AI-assisted automation that speeds things up, with a human in charge of every decision that matters.',
-    items: ['AI-assisted ticket triage', 'Self-healing fix scripts', 'Plain-English monthly reports', 'An engineer reviews the work'],
+    summary: 'AI does the drafting so we move faster. A person approves every change.',
+    items: ['AI-assisted ticket triage', 'Scripted, repeatable builds', 'A one-screen report every Monday', 'A person approves every change'],
     photo: { image: smartImg, alt: 'Two colleagues reviewing work together at a computer screen', label: 'Two colleagues reviewing an automation dashboard on a wall screen' },
   },
 ];
 
 const commitments = [
-  { title: 'Security first', text: 'Every environment starts from a hardened baseline, not an afterthought.' },
-  { title: 'Remote-first, fast', text: 'Most issues are fixed over a secure remote session, without waiting for a truck roll.' },
-  { title: 'Plain English', text: 'Clear monthly reports that tell you what we did, what we found, and what is next.' },
-  { title: 'Accountable', text: 'Real engineers own the outcome. Automation assists; people decide.' },
+  { title: 'Fast response', text: 'Emergencies answered within 15 minutes, any hour. Actual response times in every report.' },
+  { title: 'Plain English', text: 'A one-screen report every Monday: what we fixed, what we prevented, what needs your decision.' },
+  { title: 'No surprise invoices', text: 'One flat plan. Nothing billed without a written quote you approved first.' },
+  { title: 'Security included', text: 'MFA, managed detection and response, and tested backups in every plan.' },
 ];
 
 const steps = [
   { n: '01', title: 'Free IT Check', text: 'We review your security, backups, Microsoft 365 and devices, then walk you through what we found.' },
-  { n: '02', title: 'Stabilize and secure', text: 'We fix the urgent gaps first, roll out our security baseline, and document your environment.' },
-  { n: '03', title: 'Run and monitor', text: 'Help desk, monitoring, patching and backups run every day, with automation handling the routine work.' },
-  { n: '04', title: 'Report and improve', text: 'Each month you get a plain-English report and a short list of recommended next steps.' },
+  { n: '02', title: 'We run the switch', text: 'Up to three weeks: we collect access from your old provider, document everything and apply our security baseline. Updates every Friday.' },
+  { n: '03', title: 'Go live', text: 'Your staff get one support number. The help desk works from your runbook, so nobody explains their setup twice.' },
+  { n: '04', title: 'Report every Monday', text: 'A one-screen weekly report, check-ins at day 30, 60 and 90, then a 30-minute quarterly review.' },
 ];
 
 const audiences = [
-  { title: 'Professional offices', text: 'Law, accounting, engineering and consulting firms that cannot afford downtime.', photo: 'Small professional office team meeting around a table with laptops', image: officeImg },
-  { title: 'Nonprofits and associations', text: 'Lean teams that need dependable IT and sensible security on a careful budget.', photo: 'A team meeting around a conference table with laptops', image: nonprofitImg },
-  { title: 'Growing businesses', text: 'Organizations that have outgrown "the person who is good with computers".', photo: 'Two coworkers celebrating a win together at an office desk', image: growingImg },
-  { title: 'Multi-site and hybrid teams', text: 'People working across offices and home, who need the same support everywhere.', photo: 'A remote employee joining a video call from a laptop', image: hybridImg },
+  { title: 'Law, accounting and architecture firms', text: 'Professional offices where confidentiality matters and downtime costs billable hours.', photo: 'Small professional office team meeting around a table with laptops', image: officeImg },
+  { title: 'Nonprofits, associations and religious institutions', text: 'Lean teams on careful budgets. We use Microsoft and Google nonprofit programs to lower your costs.', photo: 'A team meeting around a conference table with laptops', image: nonprofitImg },
+  { title: 'New and growing businesses', text: 'Opening in 2027, or outgrowing "the person who knows computers"? Start secure from day one.', photo: 'Two coworkers celebrating a win together at an office desk', image: growingImg },
+  { title: 'Real estate, schools and service firms', text: 'Property managers, small schools and service businesses that need IT to just work.', photo: 'A remote employee joining a video call from a laptop', image: hybridImg },
 ];
 ---
 <Base title={site.name}>
@@ -84,8 +85,8 @@ const audiences = [
       <p class="eyebrow">Managed IT for Southern Maryland and the DMV</p>
       <h1 id="hero-title">Clear signal.<br /><span class="accent">Solid ground.</span></h1>
       <p class="lede">
-        Security-first managed IT for small and mid-sized organizations. Remote help desk, monitoring,
-        Microsoft 365 and managed security, with AI-assisted automation and a real engineer in charge.
+        Security-first managed IT for small offices. Fast remote help, Microsoft 365 or Google Workspace,
+        managed security and tested backups, for one flat price of ${plan.price} per user per month.
       </p>
       <div class="btn-row">
         <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -146,12 +147,13 @@ const audiences = [
         <h2 id="remote-title">Local knowledge. Remote-first speed.</h2>
         <p class="lede">Most IT problems do not need someone in a car. We fix them over a secure remote session, often while you are still on the phone.</p>
         <ul class="checks">
-          <li>Reach us by phone, email or portal during <span class="ph">{site.supportHours}</span></li>
-          <li>Response targets: <span class="ph">{site.responseTime}</span></li>
-          <li>Automated monitoring and alerting, so many issues are spotted before you notice them</li>
-          <li>On-site help is available when it is truly needed, billed separately and agreed in advance</li>
+          <li>Phone, email or portal, {site.supportHours}</li>
+          <li>24/7 emergency line for office-wide outages and security incidents</li>
+          <li>First response: emergency 15 minutes, urgent 1 hour, routine 4 business hours</li>
+          <li>A North America-based team working from your runbook; nobody touching your account is offshore</li>
+          <li>Scheduled on-site visits at a published rate, never without your approval</li>
         </ul>
-        <a class="btn btn--primary" href="/services/">See what is included <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn--primary" href="/services/#pricing">See the plan and pricing <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
   </section>
@@ -185,9 +187,9 @@ const audiences = [
         <ul class="checks checks--dark">
           <li>Multi-factor sign-in and Conditional Access on every account</li>
           <li>Managed endpoint protection on every device we support</li>
-          <li>Microsoft 365 configured to a documented, hardened baseline</li>
-          <li>Backups that we restore-test, not just schedule</li>
-          <li>Least-privilege access for our own engineers, too</li>
+          <li>Microsoft 365 or Google Workspace configured to a documented, hardened baseline</li>
+          <li>Backups restore-tested every month, with the result in your report</li>
+          <li>Named accounts with MFA for everyone on our team, and no shared credentials</li>
         </ul>
         <a class="btn btn--ghost-dark" href="/security/">Read our security approach <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
@@ -206,19 +208,19 @@ const audiences = [
       <div class="split__text">
         <p class="eyebrow">Smart automation</p>
         <h2 id="ai-title">AI does the busywork. People stay in charge.</h2>
-        <p class="lede">We use AI-assisted tools to sort tickets, spot patterns and run routine fixes faster. Every automated action is logged, and anything that affects your people or data is reviewed by an engineer first.</p>
+        <p class="lede">We use AI-assisted tools to sort tickets, summarize issues and draft scripts and reports faster. AI drafts; a person approves. Nothing AI-written touches your systems until an engineer has reviewed it.</p>
         <div class="ai-points">
           <div>
             <h3>Faster triage</h3>
-            <p>Tickets are categorized and routed in moments, so the right engineer picks them up sooner.</p>
+            <p>Tickets are summarized and routed in moments, so the right person starts sooner with the right context.</p>
           </div>
           <div>
-            <h3>Self-healing fixes</h3>
-            <p>Common problems, like a stuck service or a full disk, are fixed automatically and reported.</p>
+            <h3>Scripted builds</h3>
+            <p>Onboarding, baselines and common fixes run from tested scripts, so every client gets the same careful setup.</p>
           </div>
           <div>
             <h3>Clear reporting</h3>
-            <p>Monthly reports written in plain English, checked by a person before they reach you.</p>
+            <p>A one-screen weekly report in plain English, checked by a person before it reaches you.</p>
           </div>
         </div>
       </div>
@@ -230,8 +232,8 @@ const audiences = [
     <div class="container">
       <div class="section-head">
         <p class="eyebrow">Who we help</p>
-        <h2 id="who-title">Built for small and mid-sized teams.</h2>
-        <p class="lede">Organizations across {site.serviceArea}, including <span class="ph">{site.serviceCounties}</span>. <span class="ph">[CONFIRM TARGET INDUSTRIES]</span></p>
+        <h2 id="who-title">Built for small offices on Microsoft 365 or Google Workspace.</h2>
+        <p class="lede">Across {site.serviceArea}, including <span class="ph">{site.serviceCounties}</span>, and {site.remoteArea}.</p>
       </div>
       <ul class="tiles">
         {audiences.map((a) => (

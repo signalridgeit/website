@@ -4,6 +4,7 @@ import PageHero from '../components/PageHero.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
+import { plan, priceList, promises, responseTargets, onboarding, contract } from '../config/offer';
 import type { ImageMetadata } from 'astro';
 
 import heroImg from '../assets/photos/services-hero-team.jpg';
@@ -27,15 +28,16 @@ const groups: Group[] = [
   {
     id: 'secure',
     name: 'Secure',
-    tagline: 'Layered protection, set up properly and checked often.',
+    tagline: 'Security is in the plan, never an add-on.',
     intro:
-      'Security is the foundation of everything we manage. We start every client from a documented, hardened baseline, then keep it that way with monitoring, regular reviews and plain-English reporting.',
+      'Every client starts from the same documented, hardened baseline, and every device that touches company data runs our security tools. There is no cheaper plan without the security stack, because an unprotected office is a risk to you and to us.',
     items: [
-      { title: 'Endpoint detection and response (EDR)', text: 'Managed protection on every computer we support, watching for suspicious behavior, not just known viruses. Alerts are reviewed by an engineer.' },
-      { title: 'MFA and Conditional Access', text: 'Multi-factor sign-in for every account, with rules that block risky sign-ins by location, device health or unusual behavior.' },
-      { title: 'Microsoft 365 hardening', text: 'Admin roles, audit logging, external sharing and default settings configured to a secure, documented baseline.' },
-      { title: 'Email security', text: 'Filtering for phishing and impersonation, plus SPF, DKIM and DMARC set up so others cannot easily spoof your domain.' },
-      { title: 'Tested backups', text: 'Microsoft 365 data and key systems backed up, with restores tested on a schedule so you know recovery works. [CONFIRM RESTORE-TEST FREQUENCY]' },
+      { title: 'Endpoint protection with managed detection and response', text: 'Protection on every device that watches for suspicious behavior, not just known viruses, with alerts investigated and acted on.' },
+      { title: 'MFA and Conditional Access', text: 'Multi-factor sign-in on every account, owners included, with rules that block risky sign-ins. The baseline is reviewed quarterly.' },
+      { title: 'Email and DNS filtering', text: 'Phishing and impersonation filtered before it reaches inboxes, and known-bad websites blocked before they load.' },
+      { title: 'Microsoft 365 and Google Workspace hardening', text: 'Admin roles, audit logging, external sharing and default settings configured to a secure, documented baseline.' },
+      { title: 'Backups with tested restores', text: 'A sample restore every month and a full restore of one mailbox, site or server every quarter, with the result and restore time in your report.' },
+      { title: 'Security awareness training', text: 'Short training for your staff and regular phishing tests, so people recognize the attacks that tools miss.' },
     ],
     image: secureImg,
     alt: 'A man at his desk confirming a sign-in on his phone next to his laptop',
@@ -43,16 +45,16 @@ const groups: Group[] = [
   {
     id: 'steady',
     name: 'Steady',
-    tagline: 'The everyday IT that keeps people working.',
+    tagline: 'Fast fixes, plain answers, nobody on hold.',
     intro:
-      'Most of IT is the steady, unglamorous work that keeps people productive. We handle it proactively and remotely, so issues get fixed quickly and many are caught before anyone notices.',
+      'Day-to-day IT handled quickly and remotely by a North America-based support team working from your runbook, so you never explain your setup twice. Two on-call engineers handle escalations and anything that needs design judgment.',
     items: [
-      { title: 'Remote help desk', text: `Reach a real engineer by phone, email or portal during ${site.supportHours}. Most issues are fixed over a secure remote session.` },
-      { title: 'Monitoring and alerting', text: 'Computers and key systems report their health to us, so problems like failing disks or stopped services surface early.' },
-      { title: 'Patching and updates', text: 'Windows, macOS and common business applications kept up to date on a predictable schedule, with reboots planned around your day.' },
-      { title: 'Microsoft 365 administration', text: 'Users, licenses, mailboxes, Teams and SharePoint managed for you, with changes documented.' },
-      { title: 'Onboarding and offboarding', text: 'New starters get accounts, licenses and a ready-to-use device. Leavers have access removed promptly and their data handed over properly.' },
-      { title: 'Vendor management', text: 'We deal with your internet provider, phone system, printer company and software vendors, so you do not have to sit on hold.' },
+      { title: 'Unlimited remote help desk', text: `Phone, email or portal, ${site.supportHours}, plus a 24/7 emergency line for office-wide outages and security incidents.` },
+      { title: 'Microsoft 365 and Google Workspace administration', text: 'Users, licenses, mailboxes, shared drives and permissions managed for you, including adding and removing staff.' },
+      { title: 'Monitoring and patching', text: 'Computers report their health to us, and Windows, macOS and common business apps stay up to date on a predictable schedule.' },
+      { title: 'Your client runbook', text: 'Network map, admin accounts, vendors, licenses and known quirks, documented before go-live. Every ticket opens with your setup summary.' },
+      { title: 'Vendor liaison', text: 'We deal with your internet provider, phone system, printer company and line-of-business software, and we own the ticket with the vendor until it is closed.' },
+      { title: 'Root-cause fixes', text: 'An issue that comes back three times in 30 days gets a permanent fix, not another reset, and a line in your report.' },
     ],
     image: steadyImg,
     alt: 'Colleagues gathered around a laptop, helping a teammate',
@@ -60,79 +62,51 @@ const groups: Group[] = [
   {
     id: 'smart',
     name: 'Smart',
-    tagline: 'AI-assisted automation, with a human in charge.',
+    tagline: 'AI does the drafting. A person approves.',
     intro:
-      'We use automation and AI-assisted tools to do routine work faster and more consistently. They make our engineers quicker; they do not replace them. Anything that affects your people, access or data is reviewed and approved by an engineer.',
+      'We use AI-assisted tools to sort tickets, summarize issues and draft scripts and reports faster. They make our team quicker; they do not make decisions. Nothing AI-written touches your systems until an engineer has read it and approved it.',
     items: [
-      { title: 'AI-assisted ticket triage', text: 'Requests are categorized, prioritized and routed quickly, so the right engineer starts sooner with the right context.' },
-      { title: 'Self-healing fixes', text: 'Common, well-understood problems, like a stopped service or a full temporary folder, are fixed automatically and logged.' },
-      { title: 'Plain-English monthly reports', text: 'What we did, what we found and what we recommend next, written clearly and checked by a person before it reaches you.' },
-      { title: 'Human oversight by design', text: 'Every automated action is logged. Security changes, account changes and anything touching your data need an engineer’s approval.' },
+      { title: 'AI-assisted ticket triage', text: 'Requests are categorized, summarized and routed quickly, so the right person starts sooner with the right context.' },
+      { title: 'Plain-English weekly report', text: 'One screen every Monday: tickets opened and closed, actual response times, open items, security and backup status, and any decisions we need from you.' },
+      { title: 'Scripted, repeatable work', text: 'Onboarding, baselines and common fixes run from tested scripts, so every client gets the same careful build.' },
+      { title: 'Human approval, every time', text: 'AI may draft a script or a fix; an engineer reviews and runs it. Our AI policy is attached to every agreement, and you are told before a new tool is added.' },
     ],
     image: smartImg,
     alt: 'An engineer working at her desk with several monitors',
   },
 ];
 
-const included = [
-  'Remote help desk for your team',
-  'Monitoring, alerting and patch management',
-  'Endpoint protection (EDR) on supported devices',
-  'MFA, Conditional Access and Microsoft 365 hardening',
-  'Email security and domain protection (SPF, DKIM, DMARC)',
-  'Backup management with scheduled restore tests',
-  'Microsoft 365 user and license administration',
-  'Onboarding and offboarding',
-  'Vendor coordination on your behalf',
-  'Documentation of your environment',
-  'Plain-English monthly report',
-  'Regular review meetings [CONFIRM FREQUENCY, e.g. quarterly]',
-];
-
-const notIncluded = [
-  { title: 'On-site visits', text: 'Available when truly needed, billed separately and scheduled in advance. [ON-SITE RATE OR POLICY]' },
-  { title: 'Hardware and software purchases', text: 'We can recommend, source and set up equipment and licenses; the cost of the products themselves is separate.' },
-  { title: 'Projects', text: 'Office moves, migrations, new server or network builds and similar one-off work are scoped and quoted separately.' },
-  { title: 'After-hours non-urgent work', text: '[CONFIRM AFTER-HOURS POLICY AND RATE]' },
-  { title: 'Formal compliance audits and certifications', text: 'We build and maintain secure foundations, but we do not perform or certify formal compliance audits.' },
-  { title: 'Custom software development', text: 'Outside our scope. We are happy to work alongside your developers or software vendors.' },
-];
-
-const steps = [
-  { n: '01', title: 'Free IT Check', text: 'A no-obligation review of your security, backups, Microsoft 365 and devices, with a plain-English summary.' },
-  { n: '02', title: 'Proposal', text: 'A clear scope and price based on your people and devices, including what is and is not covered.' },
-  { n: '03', title: 'Onboarding', text: 'We document your environment, close urgent gaps and roll out our tools and security baseline. [TYPICAL ONBOARDING LENGTH]' },
-  { n: '04', title: 'Ongoing support', text: 'Day-to-day support, monitoring and maintenance, with a monthly report and regular reviews.' },
-];
-
 const faqs = [
-  { q: 'Do you come on-site?', a: 'We are remote-first, and most issues are fixed faster that way. When something genuinely needs hands on equipment, on-site help is available at an extra charge and scheduled in advance.' },
-  { q: 'What areas do you serve?', a: `We work with organizations across ${site.serviceArea}, including ${site.serviceCounties}. [CONFIRM WHETHER YOU TAKE REMOTE-ONLY CLIENTS OUTSIDE THE REGION]` },
-  { q: 'Do we need to use Microsoft 365?', a: 'Microsoft 365 is our specialty, and most of our security baseline is built around it. [CONFIRM WHETHER YOU SUPPORT GOOGLE WORKSPACE]' },
-  { q: 'How do you use AI with our data?', a: 'Automation helps us sort tickets, spot patterns and run routine fixes. It does not make decisions about your access, security or data on its own; an engineer reviews those. [CONFIRM TOOLS AND DATA-HANDLING DETAILS]' },
-  { q: 'Is there a long-term contract?', a: '[CONFIRM CONTRACT LENGTH, NOTICE PERIOD AND ONBOARDING FEES]' },
-  { q: 'What happens to our current IT provider?', a: 'We coordinate the handover, including passwords, documentation and licenses, so the transition is orderly and nothing is lost.' },
-  { q: 'How is pricing worked out?', a: 'Pricing is based on the number of people and devices we support and the services you need. [PRICING APPROACH: "starting at" figure or "contact us"]' },
+  { q: 'Who answers when we call?', a: 'A North America-based help desk team working under the Signal Ridge name, from your runbook. Two on-call engineers handle escalations, and the founder reviews tickets and reports every week. Nobody who touches your account is offshore.' },
+  { q: 'Do you come on-site?', a: 'We are remote-first, and most issues are fixed faster that way. Scheduled visits for rollouts, office moves and network work are booked three business days ahead at $175 an hour (2-hour minimum, no travel charge). Emergency on-site is available same or next business day, and you approve it before anyone is dispatched.' },
+  { q: 'What areas do you serve?', a: `${site.serviceArea}, including ${site.serviceCounties}. We also welcome ${site.remoteArea}: the founder travels to onboard you and meet your staff, and a vetted local partner covers on-site work.` },
+  { q: 'Do we need to use Microsoft 365?', a: 'No. Microsoft 365 is our specialty, and Google Workspace is fully supported. Either way, the plan requires Microsoft 365 Business Premium or the Google Workspace equivalent, because that is what the security baseline is built on.' },
+  { q: 'How do you use AI with our data?', a: 'AI helps us triage tickets, draft reports and write scripts. A person approves every change, and passwords and personal records never go into an AI tool. Our AI policy and current tool list are attached to every agreement. [CONFIRM TOOL LIST AND VENDOR DATA TERMS]' },
+  { q: 'Is there a long-term contract?', a: 'A 12-month initial term that then runs month-to-month. If it is not working in the first 90 days, you can leave with 30 days’ notice and no fee.' },
+  { q: 'What happens to our current IT provider?', a: 'We run the switch. You send a letter of authorization we prepare, and we collect access, documentation and licenses. You own your tenant and domains, so if an outgoing provider stalls, we recover access through Microsoft or Google and your registrar, and tell you plainly what is happening.' },
+  { q: 'We are fewer than 10 people. Can you help?', a: 'The Complete plan starts at 10 users, but we also work with smaller offices, solo professionals and brand-new businesses. Get in touch and we will tell you what fits. [SOLO PLAN AND NEW BUSINESS SETUP: pending]' },
 ];
 
 const serviceSchema = {
   '@context': 'https://schema.org',
-  '@type': 'OfferCatalog',
-  name: 'Managed IT services',
-  itemListElement: groups.map((g) => ({
-    '@type': 'OfferCatalog',
-    name: g.name,
-    itemListElement: g.items.map((i) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: i.title, provider: { '@id': `${site.url}/#business` }, areaServed: site.serviceArea },
-    })),
-  })),
+  '@type': 'Service',
+  name: plan.name,
+  serviceType: 'Managed IT services',
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: site.serviceArea,
+  description: 'Security-first managed IT: remote help desk, Microsoft 365 and Google Workspace administration, endpoint protection with managed detection and response, tested backups and a weekly report.',
+  offers: {
+    '@type': 'Offer',
+    price: plan.price,
+    priceCurrency: 'USD',
+    priceSpecification: { '@type': 'UnitPriceSpecification', price: plan.price, priceCurrency: 'USD', unitText: 'user per month' },
+  },
 };
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: faqs
-    .filter((f) => !f.a.startsWith('['))
+    .filter((f) => !f.a.trimStart().startsWith('['))
     .map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\s*\[[^\]]*\]/g, '') } })),
 };
 
@@ -141,34 +115,57 @@ const withPh = (t: string) =>
   t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>');
 ---
 <Base
-  title="Managed IT Services"
-  description="Security-first managed IT services for small and mid-sized organizations in Southern Maryland and the DMV: remote help desk, monitoring, patching, Microsoft 365, EDR, email security and tested backups."
+  title="Managed IT Services and Pricing"
+  description={`Signal Ridge Complete: security-first managed IT for $${plan.price} per user per month. Remote help desk, Microsoft 365 and Google Workspace, managed detection and response, tested backups and a weekly report. Southern Maryland and the DMV.`}
   schema={[serviceSchema, faqSchema]}
 >
   <PageHero
-    eyebrow="Managed IT services"
-    title="One accountable partner for your IT."
-    lede="Security, everyday support and smart automation, delivered remotely by engineers who explain things clearly. Three service groups, one plan, no patchwork of vendors."
+    eyebrow="Services and pricing"
+    title="One plan. Security included. No surprise invoices."
+    lede={`${plan.name} covers your help desk, security and Microsoft 365 or Google Workspace for $${plan.price} per user per month, with a published price list for everything else.`}
     image={heroImg}
     imageAlt="A diverse team collaborating around a laptop in an office"
   >
     <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
-    <a href="#included" class="btn btn--ghost-dark">What's included</a>
+    <a href="#pricing" class="btn btn--ghost-dark">See pricing</a>
   </PageHero>
 
-  <!-- In-page navigation -->
   <nav class="jump" aria-label="On this page">
     <div class="container">
       <ul>
         <li><a href="#secure">Secure</a></li>
         <li><a href="#steady">Steady</a></li>
         <li><a href="#smart">Smart</a></li>
-        <li><a href="#included">What's included</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#promises">Our promises</a></li>
         <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#terms">Terms</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </div>
   </nav>
+
+  <!-- RESPONSE TARGETS -->
+  <section class="targets" aria-labelledby="targets-title">
+    <div class="container">
+      <h2 id="targets-title" class="visually-hidden">Response targets</h2>
+      <ul class="targets__grid">
+        {responseTargets.map((t) => (
+          <li>
+            <span class="targets__level">{t.level}</span>
+            <span class="targets__time">{t.time}</span>
+            <span class="targets__note">{t.note}</span>
+          </li>
+        ))}
+        <li class="targets__hours">
+          <span class="targets__level">Help desk</span>
+          <span class="targets__time">9 to 5 ET</span>
+          <span class="targets__note">Monday to Friday, plus a 24/7 emergency line</span>
+        </li>
+      </ul>
+      <p class="targets__foot">First-response targets. Actual response times appear in every weekly report, and missed emergency targets earn a credit.</p>
+    </div>
+  </section>
 
   {groups.map((g, i) => (
     <section id={g.id} class:list={['section', 'group', { 'section--mist': i % 2 === 1 }]} aria-labelledby={`${g.id}-title`}>
@@ -195,44 +192,75 @@ const withPh = (t: string) =>
     </section>
   ))}
 
-  <!-- WHAT'S INCLUDED / NOT -->
-  <section id="included" class="section section--dark" aria-labelledby="included-title">
+  <!-- PRICING -->
+  <section id="pricing" class="section section--dark" aria-labelledby="pricing-title">
     <div class="container">
       <div class="section-head">
-        <p class="eyebrow">Clear scope</p>
-        <h2 id="included-title">What's included, and what's not.</h2>
-        <p class="lede">No surprises. Here is what our managed service covers, and what we quote or bill separately.</p>
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricing-title">One flat plan, and a price list for everything else.</h2>
+        <p class="lede">No tiers to compare and no security add-ons. If something is not in the plan, it is on the price list below, and it is never billed without a quote you approved.</p>
       </div>
-      <div class="scope">
-        <div class="scope__col">
-          <h3>Included in your plan</h3>
+
+      <div class="pricing">
+        <div class="plan">
+          <p class="plan__name">{plan.name}</p>
+          <p class="plan__price"><span class="plan__amount">${plan.price}</span> <span class="plan__unit">{plan.unit}</span></p>
+          <p class="plan__note">{plan.priceNote}</p>
           <ul class="checks checks--dark">
-            {included.map((i) => <li set:html={withPh(i)} />)}
+            {plan.included.map((i) => <li>{i}</li>)}
           </ul>
+          <a href="/free-it-check/" class="btn btn--cta">Start with a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="scope__col scope__col--not">
-          <h3>Billed or quoted separately</h3>
-          <dl class="not">
-            {notIncluded.map((n) => (
-              <div>
-                <dt>{n.title}</dt>
-                <dd set:html={withPh(n.text)} />
-              </div>
-            ))}
-          </dl>
+
+        <div class="pricelist">
+          <h3>Price list</h3>
+          <table>
+            <caption class="visually-hidden">Prices for work outside the plan</caption>
+            <thead>
+              <tr><th scope="col">Item</th><th scope="col">Price</th><th scope="col">Rule</th></tr>
+            </thead>
+            <tbody>
+              {priceList.map((p) => (
+                <tr>
+                  <th scope="row">{p.item}</th>
+                  <td>{p.price}</td>
+                  <td>{p.rule}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- PROMISES -->
+  <section id="promises" class="section" aria-labelledby="promises-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Our promises</p>
+        <h2 id="promises-title">Five promises, written into the agreement.</h2>
+      </div>
+      <ol class="promises">
+        {promises.map((p, i) => (
+          <li>
+            <span class="promises__n" aria-hidden="true">{i + 1}</span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
   <!-- GETTING STARTED -->
-  <section id="getting-started" class="section" aria-labelledby="start-title">
+  <section id="getting-started" class="section section--mist" aria-labelledby="start-title">
     <div class="container split">
       <div class="split__text">
         <p class="eyebrow">Getting started</p>
-        <h2 id="start-title">From first conversation to fully supported.</h2>
-        <p class="lede">Switching IT providers should feel orderly, not risky. We take it one step at a time and tell you what is happening at each stage.</p>
-        <p><strong>Pricing:</strong> based on the number of people and devices we support. <span class="ph">[PRICING APPROACH: "starting at" figure or "contact us"]</span></p>
+        <h2 id="start-title">We run the switch.</h2>
+        <p class="lede">{onboarding.summary}</p>
+        <p>It starts with a <a href="/free-it-check/">Free IT Check</a>, so the quote is based on your real environment. Onboarding is one month’s fee, flat, quoted before you sign.</p>
       </div>
       <div class="split__media">
         <Photo image={startImg} alt="Two colleagues looking at a laptop screen together" label="Two colleagues setting up a laptop" ratio="4x3" sizes="(min-width: 1024px) 560px, 100vw" />
@@ -240,14 +268,43 @@ const withPh = (t: string) =>
     </div>
     <div class="container">
       <ol class="steps steps--spaced">
-        {steps.map((s) => (
-          <li class="step">
+        {onboarding.steps.map((s) => (
+          <li class="step step--white">
             <span class="step__n" aria-hidden="true">{s.n}</span>
             <h3>{s.title}</h3>
-            <p set:html={withPh(s.text)} />
+            <p>{s.text}</p>
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section id="terms" class="section" aria-labelledby="terms-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Terms in plain English</p>
+        <h2 id="terms-title">Fair terms, and standards that keep you safe.</h2>
+        <p class="lede">{contract.summary}</p>
+      </div>
+      <div class="terms">
+        <dl class="terms__list">
+          {contract.terms.map((t) => (
+            <div>
+              <dt>{t.label}</dt>
+              <dd>{t.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="terms__standards">
+          <h3>What we ask of every client</h3>
+          <p>These keep a flat price fair and your office insurable.</p>
+          <ul class="checks">
+            {contract.minimumStandards.map((s) => <li>{s}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="terms__disclaimer">{contract.disclaimer}</p>
     </div>
   </section>
 
@@ -270,8 +327,8 @@ const withPh = (t: string) =>
   </section>
 
   <CtaBand
-    title="Not sure what you need? Start with a Free IT Check."
-    lede="We will look at your current setup, explain what we find in plain English, and recommend the services that actually fit. No obligation."
+    title="Not sure it fits? Start with a Free IT Check."
+    lede="We will look at your current setup, explain what we find in plain English, and give you a quote based on your real environment. No obligation."
   />
 </Base>
 
@@ -282,8 +339,18 @@ const withPh = (t: string) =>
   .jump a { display: block; padding: 0.95rem 0; color: var(--sr-text-on-dark); text-decoration: none; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; border-bottom: 2px solid transparent; }
   .jump a:hover { color: var(--sr-signal-teal); border-bottom-color: var(--sr-signal-teal); }
 
-  .group, #included, #getting-started, #faq { scroll-margin-top: 130px; }
+  .group, #pricing, #promises, #getting-started, #terms, #faq { scroll-margin-top: 130px; }
   .group__top { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+
+  /* Response targets strip */
+  .targets { background: var(--sr-mist); border-bottom: 1px solid var(--sr-border-light); padding-block: 2rem 1.5rem; }
+  .targets__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .targets__grid { grid-template-columns: repeat(4, 1fr); } }
+  .targets__grid li { background: var(--sr-white); border: 1px solid var(--sr-border-light); border-radius: var(--sr-radius-md); padding: 1rem 1.25rem; display: grid; gap: 0.15rem; }
+  .targets__level { font-family: var(--sr-font-heading); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sr-deep-teal); }
+  .targets__time { font-family: var(--sr-font-heading); font-weight: 700; font-size: clamp(1.375rem, 2.4vw, 1.75rem); line-height: 1.15; }
+  .targets__note { color: var(--sr-muted-on-light); font-size: 0.875rem; }
+  .targets__foot { margin: 1rem 0 0; font-size: 0.875rem; color: var(--sr-muted-on-light); }
 
   /* Feature grid */
   .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
@@ -296,20 +363,56 @@ const withPh = (t: string) =>
   .feature h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
   .feature p { color: var(--sr-muted-on-light); font-size: 0.96875rem; margin: 0; }
 
-  /* Scope */
-  .scope { display: grid; gap: 2rem; grid-template-columns: 1fr; }
-  @media (min-width: 960px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
-  .scope__col { background: var(--sr-slate); border: 1px solid var(--sr-slate-line); border-radius: var(--sr-radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); }
-  .scope__col h3 { color: var(--sr-white); margin-bottom: 1.25rem; }
-  .scope .checks { margin: 0; }
-  .scope .checks li { color: var(--sr-text-on-dark); }
-  .scope .ph, .not .ph { color: var(--sr-text-on-dark); }
-  .not { margin: 0; display: grid; gap: 1.1rem; }
-  .not dt { color: var(--sr-white); font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
-  .not dt::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--sr-beacon-amber); flex: none; }
-  .not dd { margin: 0.25rem 0 0 1.35rem; color: var(--sr-muted-on-dark); font-size: 0.96875rem; }
+  /* Pricing */
+  .pricing { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 1024px) { .pricing { grid-template-columns: 5fr 7fr; gap: 2.5rem; } }
+  .plan { background: var(--sr-slate); border: 1px solid var(--sr-slate-line); border-top: 4px solid var(--sr-signal-teal); border-radius: var(--sr-radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .plan__name { font-family: var(--sr-font-heading); font-weight: 600; color: var(--sr-signal-teal); margin-bottom: 0.25rem; }
+  .plan__price { margin: 0 0 0.25rem; color: var(--sr-white); }
+  .plan__amount { font-family: var(--sr-font-heading); font-weight: 700; font-size: clamp(3rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.03em; }
+  .plan__unit { color: var(--sr-muted-on-dark); }
+  .plan__note { font-size: 0.9375rem; margin-bottom: 1.5rem; }
+  .plan .checks li { color: var(--sr-text-on-dark); font-size: 0.96875rem; }
+  .plan .btn { width: 100%; }
+
+  .pricelist { background: var(--sr-slate); border: 1px solid var(--sr-slate-line); border-radius: var(--sr-radius-lg); padding: clamp(1.25rem, 3vw, 2rem); overflow-x: auto; }
+  .pricelist h3 { color: var(--sr-white); margin-bottom: 1rem; }
+  .pricelist table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; min-width: 520px; }
+  .pricelist th, .pricelist td { text-align: left; vertical-align: top; padding: 0.8rem 0.75rem 0.8rem 0; border-bottom: 1px solid var(--sr-slate-line); }
+  .pricelist thead th { font-family: var(--sr-font-heading); font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sr-signal-teal); font-weight: 600; }
+  .pricelist tbody th { color: var(--sr-white); font-weight: 600; width: 36%; }
+  .pricelist td { color: var(--sr-text-on-dark); }
+  .pricelist td:last-child { color: var(--sr-muted-on-dark); }
+  .pricelist tr:last-child th, .pricelist tr:last-child td { border-bottom: 0; }
+
+  /* Promises */
+  .promises { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .promises { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .promises { grid-template-columns: repeat(5, 1fr); } }
+  .promises li { border: 1px solid var(--sr-border-light); border-radius: var(--sr-radius-md); padding: 1.5rem 1.25rem; background: var(--sr-white); box-shadow: var(--sr-shadow); }
+  .promises__n {
+    display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: var(--sr-deep-teal); color: var(--sr-white); font-family: var(--sr-font-heading); font-weight: 700; margin-bottom: 1rem;
+  }
+  .promises h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+  .promises p { color: var(--sr-muted-on-light); font-size: 0.9375rem; margin: 0; }
 
   .steps--spaced { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .step--white { background: var(--sr-white); }
+  .step--white .step__n { font-size: 1.25rem; letter-spacing: 0.04em; }
+
+  /* Terms */
+  .terms { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 1024px) { .terms { grid-template-columns: 7fr 5fr; gap: 3rem; } }
+  .terms__list { margin: 0; display: grid; gap: 0; border-top: 1px solid var(--sr-border-light); }
+  .terms__list > div { display: grid; gap: 0.25rem 1.5rem; padding: 1rem 0; border-bottom: 1px solid var(--sr-border-light); }
+  @media (min-width: 640px) { .terms__list > div { grid-template-columns: 12rem 1fr; } }
+  .terms__list dt { font-weight: 600; }
+  .terms__list dd { margin: 0; color: var(--sr-muted-on-light); }
+  .terms__standards { background: var(--sr-mist); border-radius: var(--sr-radius-lg); padding: clamp(1.5rem, 3vw, 2rem); }
+  .terms__standards p { color: var(--sr-muted-on-light); }
+  .terms__standards .checks { margin: 0; }
+  .terms__disclaimer { margin-top: 1.5rem; font-size: 0.875rem; color: var(--sr-muted-on-light); }
 
   /* FAQ */
   .faq-wrap { max-width: 900px; }

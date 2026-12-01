@@ -39,7 +39,16 @@ const schema = {
     { '@type': 'AdministrativeArea', name: 'Washington, DC' },
     { '@type': 'State', name: 'Virginia' },
   ],
-  knowsAbout: ['Managed IT services', 'Cybersecurity', 'Microsoft 365', 'Help desk', 'Backup and recovery', 'IT automation'],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '09:00',
+      closes: '17:00',
+    },
+  ],
+  priceRange: '$149 per user per month',
+  knowsAbout: ['Managed IT services', 'Cybersecurity', 'Microsoft 365', 'Google Workspace', 'Help desk', 'Backup and recovery', 'IT automation'],
 };
 ---
 <!doctype html>

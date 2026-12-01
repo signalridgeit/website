@@ -51,7 +51,7 @@ ul { padding-left: 1.2em; }
 .section { padding-block: var(--sr-section-y); }
 .section--mist { background: var(--sr-mist); }
 .section--dark { background: var(--sr-ridge-night); color: var(--sr-text-on-dark); }
-.section--dark a { color: var(--sr-signal-teal); }
+.section--dark a:not(.btn) { color: var(--sr-signal-teal); }
 .section--dark p, .section--dark li { color: var(--sr-muted-on-dark); }
 
 .eyebrow {

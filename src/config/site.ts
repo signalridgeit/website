@@ -1,6 +1,7 @@
 /**
  * Central site settings. Anything wrapped in [BRACKETS] is a placeholder
  * the owner still needs to supply — search the repo for "[" to find them all.
+ * Offer details (price, standards, promises, terms) live in ./offer.ts.
  */
 export const site = {
   name: 'Signal Ridge IT',
@@ -9,15 +10,16 @@ export const site = {
   tagline: 'Clear signal. Solid ground.',
   secondaryTagline: 'Security first. Lights always on.',
   description:
-    'Security-first managed IT for small and mid-sized organizations in Southern Maryland and the DC/MD/VA area. Remote help desk, monitoring, patching, Microsoft 365 and managed security, with AI-assisted automation and a human in charge.',
+    'Security-first managed IT for small offices in Southern Maryland and the DC/MD/VA area. Fast remote help desk, Microsoft 365 and Google Workspace, managed security and tested backups, for one flat per-user price.',
 
   phone: '[PHONE NUMBER]',
   phoneHref: '', // e.g. 'tel:+13015550100' once supplied
   supportEmail: 'support@signalridgeit.com', // [CONFIRM mailbox is live]
   salesEmail: 'sales@signalridgeit.com', // [CONFIRM mailbox is live]
-  supportHours: '[SUPPORT HOURS, e.g. Mon–Fri 8am–6pm ET]',
-  responseTime: '[RESPONSE-TIME COMMITMENT]',
+  supportHours: '9am to 5pm ET, Monday to Friday',
+  emergencyCover: '24/7 for office-wide outages and security incidents',
   serviceArea: 'Southern Maryland and the DC/MD/VA region',
+  remoteArea: 'remote clients anywhere on the East Coast',
   serviceCounties: '[SERVICE COUNTIES AND CITIES]',
   bookingUrl: '', // [BOOKING LINK: Microsoft Bookings or Calendly]
 
@@ -32,6 +34,7 @@ export const site = {
 
 export const nav = [
   { href: '/services/', label: 'Services' },
+  { href: '/services/#pricing', label: 'Pricing' },
   { href: '/security/', label: 'Security' },
   { href: '/about/', label: 'About' },
   { href: '/contact/', label: 'Contact' },

@@ -9,7 +9,7 @@ const year = new Date().getFullYear();
       <div class="site-footer__brand">
         <Logo variant="dark" />
         <p class="site-footer__tag">{site.tagline}<br />{site.secondaryTagline}</p>
-        <p class="site-footer__small">Security-first managed IT for small and mid-sized organizations in {site.serviceArea}.</p>
+        <p class="site-footer__small">Security-first managed IT for small offices in {site.serviceArea}, and {site.remoteArea}.</p>
       </div>
 
       <nav aria-label="Services">
@@ -18,6 +18,8 @@ const year = new Date().getFullYear();
           <li><a href="/services/#secure">Secure</a></li>
           <li><a href="/services/#steady">Steady</a></li>
           <li><a href="/services/#smart">Smart</a></li>
+          <li><a href="/services/#pricing">Pricing</a></li>
+          <li><a href="/services/#promises">Our promises</a></li>
           <li><a href="/free-it-check/">Free IT Check</a></li>
         </ul>
       </nav>
@@ -41,7 +43,8 @@ const year = new Date().getFullYear();
           </li>
           <li><a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a></li>
           <li><a href={`mailto:${site.salesEmail}`}>{site.salesEmail}</a></li>
-          <li><span class="ph">{site.supportHours}</span></li>
+          <li>Help desk {site.supportHours}</li>
+          <li>Emergency line 24/7 for clients</li>
           <li>Serving <span class="ph">{site.serviceCounties}</span></li>
         </ul>
       </div>
