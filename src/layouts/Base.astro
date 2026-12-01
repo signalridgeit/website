@@ -11,8 +11,9 @@ interface Props {
   description?: string;
   ogImage?: string;         // absolute path under /public
   noindex?: boolean;
+  schema?: Record<string, unknown>[]; // extra JSON-LD blocks for this page
 }
-const { title, description = site.description, ogImage = '/favicon-512.png' /* [OG IMAGE: 1200x630 social card] */, noindex = false } = Astro.props;
+const { title, description = site.description, ogImage = '/favicon-512.png' /* [OG IMAGE: 1200x630 social card] */, noindex = false, schema: extraSchema = [] } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageUrl = new URL(ogImage, site.url).href;
@@ -68,6 +69,7 @@ const schema = {
     <meta name="twitter:card" content="summary_large_image" />
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    {extraSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

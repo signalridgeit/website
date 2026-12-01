@@ -1,0 +1,40 @@
+---
+/** Photo-backed hero for inner pages. Buttons go in the default slot. */
+import Photo from './Photo.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  lede: string;
+  image?: ImageMetadata;
+  imageAlt: string;
+  imageLabel?: string;
+  focus?: 'center' | 'left' | 'right' | 'top';
+}
+const { eyebrow, title, lede, image, imageAlt, imageLabel = imageAlt, focus = 'center' } = Astro.props;
+---
+<section class="page-hero" aria-labelledby="page-title">
+  <Photo fill eager image={image} focus={focus} sizes="100vw" alt={imageAlt} label={imageLabel} />
+  <div class="page-hero__shade" aria-hidden="true"></div>
+  <div class="container page-hero__inner on-dark">
+    <p class="eyebrow">{eyebrow}</p>
+    <h1 id="page-title">{title}</h1>
+    <p class="lede">{lede}</p>
+    {Astro.slots.has('default') && <div class="btn-row"><slot /></div>}
+  </div>
+</section>
+
+<style>
+  .page-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--sr-ridge-night); min-height: min(62vh, 600px); display: flex; align-items: center; }
+  .page-hero__shade {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(90deg, rgb(11 26 42 / 95%) 0%, rgb(11 26 42 / 84%) 50%, rgb(11 26 42 / 40%) 100%);
+  }
+  @media (max-width: 720px) {
+    .page-hero__shade { background: rgb(11 26 42 / 86%); }
+  }
+  .page-hero__inner { position: relative; z-index: 1; padding-block: clamp(4.5rem, 10vw, 7.5rem); }
+  .page-hero h1 { color: var(--sr-white); max-width: 16ch; font-size: clamp(2.25rem, 5vw, 3.75rem); }
+  .page-hero .lede { color: var(--sr-text-on-dark); margin-bottom: 2rem; }
+</style>

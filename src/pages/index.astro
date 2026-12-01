@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
 
 import heroImg from '../assets/photos/hero-consultant-client.jpg';
@@ -15,7 +16,6 @@ import officeImg from '../assets/photos/who-professional-office.jpg';
 import nonprofitImg from '../assets/photos/who-nonprofit-team.jpg';
 import growingImg from '../assets/photos/who-growing-business.jpg';
 import hybridImg from '../assets/photos/who-hybrid-video-call.jpg';
-import ctaImg from '../assets/photos/cta-handshake.jpg';
 
 /*
  * PHOTOS: royalty-free stock from Unsplash (credits in docs/PHOTO-CREDITS.md).
@@ -264,30 +264,17 @@ const audiences = [
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta" aria-labelledby="cta-title">
-    <Photo fill image={ctaImg} sizes="100vw" alt="Two people shaking hands in an office" label="Consultant and client shaking hands at the end of a meeting, modern office" />
-    <div class="cta__shade" aria-hidden="true"></div>
-    <div class="container cta__inner on-dark">
-      <p class="eyebrow">Free IT Check</p>
-      <h2 id="cta-title">Find out where you stand. No cost, no pressure.</h2>
-      <p class="lede">We will review your security, backups and Microsoft 365 setup, then give you a short, plain-English summary of what is working and what to fix first.</p>
-      <div class="btn-row">
-        <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a href="/contact/" class="btn btn--ghost-dark">Talk to an engineer</a>
-      </div>
-    </div>
-  </section>
+  <CtaBand />
 </Base>
 
 <style>
   /* Hero */
   .hero { position: relative; isolation: isolate; min-height: min(88vh, 820px); display: flex; align-items: center; overflow: hidden; background: var(--sr-ridge-night); }
-  .hero__shade, .cta__shade {
+  .hero__shade {
     position: absolute; inset: 0; z-index: 0;
     background: linear-gradient(90deg, rgb(11 26 42 / 94%) 0%, rgb(11 26 42 / 82%) 45%, rgb(11 26 42 / 30%) 100%);
   }
-  .hero__inner, .cta__inner { position: relative; z-index: 1; padding-block: clamp(5rem, 12vw, 9rem); }
+  .hero__inner { position: relative; z-index: 1; padding-block: clamp(5rem, 12vw, 9rem); }
   .hero h1 { color: var(--sr-white); max-width: 14ch; }
   .hero .accent { color: var(--sr-signal-teal); }
   .hero .lede { margin-bottom: 2rem; color: var(--sr-text-on-dark); }
@@ -302,53 +289,6 @@ const audiences = [
   @media (min-width: 1024px) { .commitments__grid { grid-template-columns: repeat(4, 1fr); gap: 2.5rem; } }
   .commitments__title { font-size: 1.125rem; color: var(--sr-white); margin-bottom: 0.4rem; }
   .commitments p { margin: 0; font-size: 0.9688rem; }
-
-  .section-head { max-width: 760px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
-
-  /* Service cards */
-  .cards { display: grid; gap: 1.75rem; grid-template-columns: 1fr; }
-  @media (min-width: 1024px) { .cards { grid-template-columns: repeat(3, 1fr); } }
-  .card {
-    background: var(--sr-white); border: 1px solid var(--sr-border-light); border-radius: var(--sr-radius-lg);
-    overflow: hidden; display: flex; flex-direction: column; box-shadow: var(--sr-shadow);
-    transition: box-shadow .25s, transform .25s; scroll-margin-top: 96px;
-  }
-  .card:hover { box-shadow: var(--sr-shadow-lg); transform: translateY(-3px); }
-  .card :global(.card__photo) { border-radius: 0; }
-  .card__body { padding: 1.75rem; display: flex; flex-direction: column; flex: 1; }
-  .card__body p { color: var(--sr-muted-on-light); }
-  .card__body .text-link { margin-top: auto; }
-  .card h3 { font-size: 1.625rem; display: flex; align-items: center; gap: 0.6rem; }
-  .card__mark { width: 12px; height: 12px; border-radius: 50%; background: var(--sr-deep-teal); box-shadow: 0 0 0 5px rgb(11 122 94 / 15%); }
-
-  .checks { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; gap: 0.55rem; }
-  .checks li { position: relative; padding-left: 1.75rem; }
-  .checks li::before {
-    content: ""; position: absolute; left: 0; top: 0.5em; width: 14px; height: 8px;
-    border-left: 2.5px solid var(--sr-deep-teal); border-bottom: 2.5px solid var(--sr-deep-teal);
-    transform: rotate(-45deg);
-  }
-  .checks--dark li::before { border-color: var(--sr-signal-teal); }
-
-  /* Split layouts */
-  .split { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; grid-template-columns: 1fr; }
-  @media (min-width: 1024px) {
-    .split { grid-template-columns: 1fr 1fr; }
-    .split--reverse .split__media { order: 2; }
-  }
-  .split__text .btn { margin-top: 0.5rem; }
-
-  .mosaic { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
-  .mosaic :global(.mosaic__a) { grid-column: 1 / 10; grid-row: 1; box-shadow: var(--sr-shadow-lg); }
-  .mosaic :global(.mosaic__b) { grid-column: 7 / 13; grid-row: 1; margin-bottom: -2.5rem; border: 6px solid var(--sr-mist); box-shadow: var(--sr-shadow-lg); }
-
-  /* Steps */
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: 1fr; counter-reset: none; }
-  @media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1024px) { .steps { grid-template-columns: repeat(4, 1fr); } }
-  .step { padding: 1.75rem 1.5rem; border-top: 3px solid var(--sr-deep-teal); background: var(--sr-mist); border-radius: 0 0 var(--sr-radius-md) var(--sr-radius-md); }
-  .step__n { display: block; font-family: var(--sr-font-heading); font-weight: 700; font-size: 2.25rem; color: var(--sr-deep-teal); line-height: 1; margin-bottom: 1rem; }
-  .step p { color: var(--sr-muted-on-light); margin: 0; }
 
   /* AI points */
   .ai-points { display: grid; gap: 1.25rem; margin-top: 1.5rem; }
@@ -369,9 +309,4 @@ const audiences = [
   @media (min-width: 900px) { .founder { grid-template-columns: 5fr 7fr; } }
   .founder :global(.founder__photo) { max-width: 420px; box-shadow: var(--sr-shadow-lg); }
 
-  /* CTA band */
-  .cta { position: relative; isolation: isolate; overflow: hidden; background: var(--sr-ridge-night); }
-  .cta__shade { background: linear-gradient(90deg, rgb(11 26 42 / 95%) 0%, rgb(11 26 42 / 85%) 55%, rgb(11 26 42 / 55%) 100%); }
-  .cta h2 { color: var(--sr-white); max-width: 18ch; }
-  .cta .lede { margin-bottom: 2rem; }
 </style>

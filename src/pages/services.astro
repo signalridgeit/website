@@ -1,9 +1,329 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import type { ImageMetadata } from 'astro';
+
+import heroImg from '../assets/photos/services-hero-team.jpg';
+import secureImg from '../assets/photos/services-secure-mfa.jpg';
+import steadyImg from '../assets/photos/services-steady-help.jpg';
+import smartImg from '../assets/photos/services-smart-engineer.jpg';
+import startImg from '../assets/photos/services-start-setup.jpg';
+
+type Item = { title: string; text: string };
+type Group = {
+  id: 'secure' | 'steady' | 'smart';
+  name: string;
+  tagline: string;
+  intro: string;
+  items: Item[];
+  image: ImageMetadata;
+  alt: string;
+};
+
+const groups: Group[] = [
+  {
+    id: 'secure',
+    name: 'Secure',
+    tagline: 'Layered protection, set up properly and checked often.',
+    intro:
+      'Security is the foundation of everything we manage. We start every client from a documented, hardened baseline, then keep it that way with monitoring, regular reviews and plain-English reporting.',
+    items: [
+      { title: 'Endpoint detection and response (EDR)', text: 'Managed protection on every computer we support, watching for suspicious behavior, not just known viruses. Alerts are reviewed by an engineer.' },
+      { title: 'MFA and Conditional Access', text: 'Multi-factor sign-in for every account, with rules that block risky sign-ins by location, device health or unusual behavior.' },
+      { title: 'Microsoft 365 hardening', text: 'Admin roles, audit logging, external sharing and default settings configured to a secure, documented baseline.' },
+      { title: 'Email security', text: 'Filtering for phishing and impersonation, plus SPF, DKIM and DMARC set up so others cannot easily spoof your domain.' },
+      { title: 'Tested backups', text: 'Microsoft 365 data and key systems backed up, with restores tested on a schedule so you know recovery works. [CONFIRM RESTORE-TEST FREQUENCY]' },
+    ],
+    image: secureImg,
+    alt: 'A man at his desk confirming a sign-in on his phone next to his laptop',
+  },
+  {
+    id: 'steady',
+    name: 'Steady',
+    tagline: 'The everyday IT that keeps people working.',
+    intro:
+      'Most of IT is the steady, unglamorous work that keeps people productive. We handle it proactively and remotely, so issues get fixed quickly and many are caught before anyone notices.',
+    items: [
+      { title: 'Remote help desk', text: `Reach a real engineer by phone, email or portal during ${site.supportHours}. Most issues are fixed over a secure remote session.` },
+      { title: 'Monitoring and alerting', text: 'Computers and key systems report their health to us, so problems like failing disks or stopped services surface early.' },
+      { title: 'Patching and updates', text: 'Windows, macOS and common business applications kept up to date on a predictable schedule, with reboots planned around your day.' },
+      { title: 'Microsoft 365 administration', text: 'Users, licenses, mailboxes, Teams and SharePoint managed for you, with changes documented.' },
+      { title: 'Onboarding and offboarding', text: 'New starters get accounts, licenses and a ready-to-use device. Leavers have access removed promptly and their data handed over properly.' },
+      { title: 'Vendor management', text: 'We deal with your internet provider, phone system, printer company and software vendors, so you do not have to sit on hold.' },
+    ],
+    image: steadyImg,
+    alt: 'Colleagues gathered around a laptop, helping a teammate',
+  },
+  {
+    id: 'smart',
+    name: 'Smart',
+    tagline: 'AI-assisted automation, with a human in charge.',
+    intro:
+      'We use automation and AI-assisted tools to do routine work faster and more consistently. They make our engineers quicker; they do not replace them. Anything that affects your people, access or data is reviewed and approved by an engineer.',
+    items: [
+      { title: 'AI-assisted ticket triage', text: 'Requests are categorized, prioritized and routed quickly, so the right engineer starts sooner with the right context.' },
+      { title: 'Self-healing fixes', text: 'Common, well-understood problems, like a stopped service or a full temporary folder, are fixed automatically and logged.' },
+      { title: 'Plain-English monthly reports', text: 'What we did, what we found and what we recommend next, written clearly and checked by a person before it reaches you.' },
+      { title: 'Human oversight by design', text: 'Every automated action is logged. Security changes, account changes and anything touching your data need an engineer’s approval.' },
+    ],
+    image: smartImg,
+    alt: 'An engineer working at her desk with several monitors',
+  },
+];
+
+const included = [
+  'Remote help desk for your team',
+  'Monitoring, alerting and patch management',
+  'Endpoint protection (EDR) on supported devices',
+  'MFA, Conditional Access and Microsoft 365 hardening',
+  'Email security and domain protection (SPF, DKIM, DMARC)',
+  'Backup management with scheduled restore tests',
+  'Microsoft 365 user and license administration',
+  'Onboarding and offboarding',
+  'Vendor coordination on your behalf',
+  'Documentation of your environment',
+  'Plain-English monthly report',
+  'Regular review meetings [CONFIRM FREQUENCY, e.g. quarterly]',
+];
+
+const notIncluded = [
+  { title: 'On-site visits', text: 'Available when truly needed, billed separately and scheduled in advance. [ON-SITE RATE OR POLICY]' },
+  { title: 'Hardware and software purchases', text: 'We can recommend, source and set up equipment and licenses; the cost of the products themselves is separate.' },
+  { title: 'Projects', text: 'Office moves, migrations, new server or network builds and similar one-off work are scoped and quoted separately.' },
+  { title: 'After-hours non-urgent work', text: '[CONFIRM AFTER-HOURS POLICY AND RATE]' },
+  { title: 'Formal compliance audits and certifications', text: 'We build and maintain secure foundations, but we do not perform or certify formal compliance audits.' },
+  { title: 'Custom software development', text: 'Outside our scope. We are happy to work alongside your developers or software vendors.' },
+];
+
+const steps = [
+  { n: '01', title: 'Free IT Check', text: 'A no-obligation review of your security, backups, Microsoft 365 and devices, with a plain-English summary.' },
+  { n: '02', title: 'Proposal', text: 'A clear scope and price based on your people and devices, including what is and is not covered.' },
+  { n: '03', title: 'Onboarding', text: 'We document your environment, close urgent gaps and roll out our tools and security baseline. [TYPICAL ONBOARDING LENGTH]' },
+  { n: '04', title: 'Ongoing support', text: 'Day-to-day support, monitoring and maintenance, with a monthly report and regular reviews.' },
+];
+
+const faqs = [
+  { q: 'Do you come on-site?', a: 'We are remote-first, and most issues are fixed faster that way. When something genuinely needs hands on equipment, on-site help is available at an extra charge and scheduled in advance.' },
+  { q: 'What areas do you serve?', a: `We work with organizations across ${site.serviceArea}, including ${site.serviceCounties}. [CONFIRM WHETHER YOU TAKE REMOTE-ONLY CLIENTS OUTSIDE THE REGION]` },
+  { q: 'Do we need to use Microsoft 365?', a: 'Microsoft 365 is our specialty, and most of our security baseline is built around it. [CONFIRM WHETHER YOU SUPPORT GOOGLE WORKSPACE]' },
+  { q: 'How do you use AI with our data?', a: 'Automation helps us sort tickets, spot patterns and run routine fixes. It does not make decisions about your access, security or data on its own; an engineer reviews those. [CONFIRM TOOLS AND DATA-HANDLING DETAILS]' },
+  { q: 'Is there a long-term contract?', a: '[CONFIRM CONTRACT LENGTH, NOTICE PERIOD AND ONBOARDING FEES]' },
+  { q: 'What happens to our current IT provider?', a: 'We coordinate the handover, including passwords, documentation and licenses, so the transition is orderly and nothing is lost.' },
+  { q: 'How is pricing worked out?', a: 'Pricing is based on the number of people and devices we support and the services you need. [PRICING APPROACH: "starting at" figure or "contact us"]' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'OfferCatalog',
+  name: 'Managed IT services',
+  itemListElement: groups.map((g) => ({
+    '@type': 'OfferCatalog',
+    name: g.name,
+    itemListElement: g.items.map((i) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: i.title, provider: { '@id': `${site.url}/#business` }, areaServed: site.serviceArea },
+    })),
+  })),
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs
+    .filter((f) => !f.a.startsWith('['))
+    .map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.replace(/\s*\[[^\]]*\]/g, '') } })),
+};
+
+// Render [PLACEHOLDER] text as highlighted spans.
+const withPh = (t: string) =>
+  t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\[([^\]]+)\]/g, '<span class="ph">[$1]</span>');
 ---
-<PageStub
+<Base
   title="Managed IT Services"
-  eyebrow="Services"
-  heading="Secure. Steady. Smart."
-  intro="Detail on each service group, what is included, and what is not."
-/>
+  description="Security-first managed IT services for small and mid-sized organizations in Southern Maryland and the DMV: remote help desk, monitoring, patching, Microsoft 365, EDR, email security and tested backups."
+  schema={[serviceSchema, faqSchema]}
+>
+  <PageHero
+    eyebrow="Managed IT services"
+    title="One accountable partner for your IT."
+    lede="Security, everyday support and smart automation, delivered remotely by engineers who explain things clearly. Three service groups, one plan, no patchwork of vendors."
+    image={heroImg}
+    imageAlt="A diverse team collaborating around a laptop in an office"
+  >
+    <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a href="#included" class="btn btn--ghost-dark">What's included</a>
+  </PageHero>
+
+  <!-- In-page navigation -->
+  <nav class="jump" aria-label="On this page">
+    <div class="container">
+      <ul>
+        <li><a href="#secure">Secure</a></li>
+        <li><a href="#steady">Steady</a></li>
+        <li><a href="#smart">Smart</a></li>
+        <li><a href="#included">What's included</a></li>
+        <li><a href="#getting-started">Getting started</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  {groups.map((g, i) => (
+    <section id={g.id} class:list={['section', 'group', { 'section--mist': i % 2 === 1 }]} aria-labelledby={`${g.id}-title`}>
+      <div class:list={['container', 'split', 'group__top', { 'split--reverse': i % 2 === 1 }]}>
+        <div class="split__media">
+          <Photo image={g.image} alt={g.alt} label={g.alt} ratio="4x3" sizes="(min-width: 1024px) 560px, 100vw" />
+        </div>
+        <div class="split__text">
+          <p class="eyebrow">{`0${i + 1} · ${g.name}`}</p>
+          <h2 id={`${g.id}-title`}>{g.tagline}</h2>
+          <p class="lede">{g.intro}</p>
+        </div>
+      </div>
+      <div class="container">
+        <ul class="features">
+          {g.items.map((it) => (
+            <li class="feature">
+              <h3>{it.title}</h3>
+              <p set:html={withPh(it.text)} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <!-- WHAT'S INCLUDED / NOT -->
+  <section id="included" class="section section--dark" aria-labelledby="included-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Clear scope</p>
+        <h2 id="included-title">What's included, and what's not.</h2>
+        <p class="lede">No surprises. Here is what our managed service covers, and what we quote or bill separately.</p>
+      </div>
+      <div class="scope">
+        <div class="scope__col">
+          <h3>Included in your plan</h3>
+          <ul class="checks checks--dark">
+            {included.map((i) => <li set:html={withPh(i)} />)}
+          </ul>
+        </div>
+        <div class="scope__col scope__col--not">
+          <h3>Billed or quoted separately</h3>
+          <dl class="not">
+            {notIncluded.map((n) => (
+              <div>
+                <dt>{n.title}</dt>
+                <dd set:html={withPh(n.text)} />
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GETTING STARTED -->
+  <section id="getting-started" class="section" aria-labelledby="start-title">
+    <div class="container split">
+      <div class="split__text">
+        <p class="eyebrow">Getting started</p>
+        <h2 id="start-title">From first conversation to fully supported.</h2>
+        <p class="lede">Switching IT providers should feel orderly, not risky. We take it one step at a time and tell you what is happening at each stage.</p>
+        <p><strong>Pricing:</strong> based on the number of people and devices we support. <span class="ph">[PRICING APPROACH: "starting at" figure or "contact us"]</span></p>
+      </div>
+      <div class="split__media">
+        <Photo image={startImg} alt="Two colleagues looking at a laptop screen together" label="Two colleagues setting up a laptop" ratio="4x3" sizes="(min-width: 1024px) 560px, 100vw" />
+      </div>
+    </div>
+    <div class="container">
+      <ol class="steps steps--spaced">
+        {steps.map((s) => (
+          <li class="step">
+            <span class="step__n" aria-hidden="true">{s.n}</span>
+            <h3>{s.title}</h3>
+            <p set:html={withPh(s.text)} />
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section--mist" aria-labelledby="faq-title">
+    <div class="container faq-wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p set:html={withPh(f.a)} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Not sure what you need? Start with a Free IT Check."
+    lede="We will look at your current setup, explain what we find in plain English, and recommend the services that actually fit. No obligation."
+  />
+</Base>
+
+<style>
+  /* In-page jump nav */
+  .jump { background: var(--sr-slate); border-bottom: 1px solid var(--sr-slate-line); position: sticky; top: 72px; z-index: 40; }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem 1.75rem; overflow-x: auto; scrollbar-width: none; }
+  .jump a { display: block; padding: 0.95rem 0; color: var(--sr-text-on-dark); text-decoration: none; font-weight: 500; font-size: 0.9375rem; white-space: nowrap; border-bottom: 2px solid transparent; }
+  .jump a:hover { color: var(--sr-signal-teal); border-bottom-color: var(--sr-signal-teal); }
+
+  .group, #included, #getting-started, #faq { scroll-margin-top: 130px; }
+  .group__top { margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+
+  /* Feature grid */
+  .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .feature {
+    background: var(--sr-white); border: 1px solid var(--sr-border-light); border-radius: var(--sr-radius-md);
+    padding: 1.5rem 1.5rem 1.25rem; border-top: 3px solid var(--sr-deep-teal);
+  }
+  .feature h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+  .feature p { color: var(--sr-muted-on-light); font-size: 0.96875rem; margin: 0; }
+
+  /* Scope */
+  .scope { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { .scope { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .scope__col { background: var(--sr-slate); border: 1px solid var(--sr-slate-line); border-radius: var(--sr-radius-lg); padding: clamp(1.5rem, 3vw, 2.25rem); }
+  .scope__col h3 { color: var(--sr-white); margin-bottom: 1.25rem; }
+  .scope .checks { margin: 0; }
+  .scope .checks li { color: var(--sr-text-on-dark); }
+  .scope .ph, .not .ph { color: var(--sr-text-on-dark); }
+  .not { margin: 0; display: grid; gap: 1.1rem; }
+  .not dt { color: var(--sr-white); font-weight: 600; display: flex; align-items: center; gap: 0.6rem; }
+  .not dt::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--sr-beacon-amber); flex: none; }
+  .not dd { margin: 0.25rem 0 0 1.35rem; color: var(--sr-muted-on-dark); font-size: 0.96875rem; }
+
+  .steps--spaced { margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+
+  /* FAQ */
+  .faq-wrap { max-width: 900px; }
+  .faq { display: grid; gap: 0.75rem; }
+  .faq details { background: var(--sr-white); border: 1px solid var(--sr-border-light); border-radius: var(--sr-radius-md); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: 1.15rem 3rem 1.15rem 1.35rem; position: relative;
+    font-family: var(--sr-font-heading); font-weight: 600; font-size: 1.0625rem;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: ""; position: absolute; right: 1.35rem; top: 50%; width: 10px; height: 10px; margin-top: -7px;
+    border-right: 2px solid var(--sr-deep-teal); border-bottom: 2px solid var(--sr-deep-teal); transform: rotate(45deg); transition: transform .2s;
+  }
+  .faq details[open] summary::after { transform: rotate(-135deg); margin-top: -2px; }
+  .faq details p { padding: 0 1.35rem 1.25rem; margin: 0; color: var(--sr-muted-on-light); }
+</style>

@@ -1,0 +1,40 @@
+---
+/** Closing call-to-action band with a photo behind a dark overlay. */
+import Photo from './Photo.astro';
+import ctaImg from '../assets/photos/cta-handshake.jpg';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+}
+const {
+  eyebrow = 'Free IT Check',
+  title = 'Find out where you stand. No cost, no pressure.',
+  lede = 'We will review your security, backups and Microsoft 365 setup, then give you a short, plain-English summary of what is working and what to fix first.',
+} = Astro.props;
+---
+<section class="cta" aria-labelledby="cta-title">
+  <Photo fill image={ctaImg} sizes="100vw" alt="Two people shaking hands in an office" label="Consultant and client shaking hands" />
+  <div class="cta__shade" aria-hidden="true"></div>
+  <div class="container cta__inner on-dark">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 id="cta-title">{title}</h2>
+    <p class="lede">{lede}</p>
+    <div class="btn-row">
+      <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
+      <a href="/contact/" class="btn btn--ghost-dark">Talk to an engineer</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; isolation: isolate; overflow: hidden; background: var(--sr-ridge-night); }
+  .cta__shade {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(90deg, rgb(11 26 42 / 95%) 0%, rgb(11 26 42 / 85%) 55%, rgb(11 26 42 / 55%) 100%);
+  }
+  .cta__inner { position: relative; z-index: 1; padding-block: clamp(5rem, 12vw, 9rem); }
+  .cta h2 { color: var(--sr-white); max-width: 18ch; }
+  .cta .lede { margin-bottom: 2rem; }
+</style>
