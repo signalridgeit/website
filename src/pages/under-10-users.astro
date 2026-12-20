@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BusinessFeatures from '../components/BusinessFeatures.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import hero from '../assets/photos/who-growing-business.jpg';
+import laptop from '../assets/photos/services-start-setup.jpg';
+import { plan, solo, startup, contract } from '../config/offer';
+import { site } from '../config/site';
+
+const setup = [
+  ['Business email and cloud accounts', 'We set up your Microsoft 365 or Google Workspace environment and connect email to your business domain.'],
+  ['Email authentication', 'We configure SPF, DKIM and DMARC so receiving mail systems can verify legitimate senders and identify attempts to impersonate your domain.'],
+  ['Account security', 'We enforce multi-factor authentication, protect administrator accounts, limit external sharing and guide you through choosing a password manager.'],
+  ['Device enrollment', 'We enroll laptops, configure encryption and automatic updates, and set up endpoint protection with managed detection and response (MDR).'],
+  ['Files and tested backups', 'We organize SharePoint, OneDrive or Google Drive, set up automated cloud backups and run a restore test before you go live.'],
+  ['AI guidelines', 'We help you choose approved tools and give your team practical examples of what to keep out of prompts, from signed contracts to client invoices.'],
+];
+const questions = [
+  ['Do I need to choose Microsoft 365 or Google Workspace first?', 'No. We’ll help you compare the tools you use, how you share files with clients and what you want to spend. We support both platforms.'],
+  ['I already set up my email. Can you check it?', 'Yes. Start with a Free IT Check. We’ll review sign-in security, email settings, sharing and backup coverage, then show you what to keep and what needs attention.'],
+  ['How long is the managed services agreement?', contract.summary + ' We explain pricing, notice periods and any applicable fees in writing before you sign.'],
+];
+const inquiry = `mailto:${site.inquiryEmail}?subject=${encodeURIComponent('Question about the ' + startup.price + ' New Business Setup')}`;
+---
+<Base title="IT Setup & Support for New Businesses & Teams Under 10 Users"
+  description="Launching a business or running a team of 1–9 people? Get flat-rate new business IT setup ($750) and managed IT without 10-user minimums from Signal Ridge IT.">
+  <PageHero eyebrow="Starting a business · 1–9 users" title="Business-Grade IT From Day One—Without the 10-User Minimum"
+    lede="Get business email, protected laptops, tested backups and remote support for the team you have today. Start solo and add people as you grow."
+    image={hero} imageAlt="Two colleagues celebrating at an office desk">
+    <a class="btn btn--cta" href={site.checkBookingUrl || '/free-it-check/#book'}>Book Your Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href={inquiry}>Ask About the {startup.price} Startup Setup</a>
+  </PageHero>
+  <section class="container section">
+    <p class="eyebrow">Setup and ongoing support</p>
+    <h2>Two paths for small teams</h2>
+    <p class="lede">Even your first client brings contracts, invoices and sensitive files. We help you move beyond personal accounts and unmanaged laptops without spending your evenings sorting out DNS records and email settings.</p>
+    <div class="offers">
+      <article>
+        <p class="eyebrow">Up to 3 users</p>
+        <h3>{startup.name}</h3>
+        <strong>{startup.price}</strong>
+        <p>Flat rate for setup</p>
+        <p>Launching from scratch or moving off personal email? We configure your business domain, cloud accounts, security, devices and backups.</p>
+        <a class="text-link" href="#setup">Explore the setup package ↓</a>
+      </article>
+      <article class="section--dark">
+        <p class="eyebrow">1–9 users</p>
+        <h3>{solo.name}</h3>
+        <strong>{solo.price}</strong>
+        <p>{solo.scope}.</p>
+        <p>Ongoing remote support, cloud administration, 24/7 threat monitoring and response, backup testing and AI guidance.</p>
+        <a class="text-link" href="#monthly">See monthly support ↓</a>
+      </article>
+    </div>
+    <p>At {plan.minimumUsers} users, you move to <a href="/small-businesses/#pricing">{plan.name}</a> at ${plan.price} per user per month. The transition requires no repeat onboarding, provider switch or hardware replacement just to change plans.</p>
+  </section>
+
+  <div id="setup">
+    <BusinessFeatures eyebrow="New Business Setup" title={`What’s included in the ${startup.price} setup`} items={setup} />
+  </div>
+  <section id="monthly" class="section container split">
+    <Photo image={laptop} alt="Two colleagues looking at a laptop together" label="New hire setup" ratio="4x3" />
+    <div>
+      <p class="eyebrow">Monthly support for 1–9 users</p>
+      <h2>Ready for your next hire</h2>
+      <ul class="checks">
+        <li>Get remote help with email, laptops, software and cloud permissions.</li>
+        <li>Get the same 24/7 MDR, patching and phishing protection as larger teams.</li>
+        <li>See monthly sample and quarterly full restore test results in your reports.</li>
+        <li>Give each new hire a secured device and the right account permissions.</li>
+      </ul>
+      <a class="text-link" href="/contact/#message">Discuss your team’s needs →</a>
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="container questions">
+      <h2>Questions from founders and small teams</h2>
+      {questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      <a class="text-link" href="/services/#terms">Read the agreement summary →</a>
+    </div>
+  </section>
+  <CtaBand eyebrow="Free IT Check" title="Build Your Business on a Clean IT Foundation"
+    lede="Whether you’re registering your LLC or running a team of five, we’ll help you decide what to set up first and what can wait.">
+    <a class="btn btn--cta" href={site.checkBookingUrl || '/free-it-check/#book'}>Book Your Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href={inquiry}>Ask about setup</a>
+  </CtaBand>
+</Base>
+<style>
+  #setup,#monthly { scroll-margin-top:5rem; }
+  .offers { display:grid; gap:1.5rem; margin-block:2rem; }
+  @media(min-width:800px) { .offers { grid-template-columns:1fr 1fr; } }
+  article { display:flex; flex-direction:column; align-items:start; border-radius:var(--sr-radius-lg); padding:clamp(1.25rem,4vw,3rem); }
+  article:first-child { border:1px solid var(--sr-border-light); }
+  article a { margin-top:auto; }
+  strong { color:var(--sr-deep-teal); font:700 clamp(2rem,4vw,3rem)/1.4 var(--sr-font-heading); }
+  .section--dark strong { color:var(--sr-signal-teal); }
+  .questions { max-width:880px; }
+  details { border-bottom:1px solid var(--sr-border-light); }
+  summary { cursor:pointer; padding-block:1.25rem; font:600 1.2rem/1.4 var(--sr-font-heading); }
+  details[open] summary,summary:hover { color:var(--sr-deep-teal); }
+  .questions a { margin-top:1.5rem; }
+</style>

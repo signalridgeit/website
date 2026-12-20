@@ -32,11 +32,6 @@ export const ai = {
   disclosure,
 };
 
-export const smallOffice = [
-  { name: 'Signal Ridge Solo', price: '$199/month', scope: 'For one person' },
-  { name: 'New Business Setup', price: '$750', scope: 'For up to 3 people' },
-];
-
 export const plan = {
   name: 'Signal Ridge Complete',
   price: 149,
@@ -57,6 +52,14 @@ export const plan = {
     'An annual security summary you can give your insurer',
   ],
 };
+
+export const startup = { name: 'New Business Setup', price: '$750', scope: 'For up to 3 people' };
+export const solo = {
+  name: 'Signal Ridge Solo & Small Team',
+  price: '$199/month',
+  scope: `For the first user, plus $${plan.price}/month per additional user, up to 9 users`,
+};
+export const smallOffice = [solo, startup];
 
 export const priceList = [
   { item: 'Complete onboarding', price: "One month's fee, flat", rule: 'Quoted before signing' },

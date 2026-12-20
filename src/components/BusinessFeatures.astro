@@ -1,0 +1,25 @@
+---
+interface Props { eyebrow: string; title: string; items: string[][] }
+const { eyebrow, title, items } = Astro.props;
+---
+<section class="section section--mist">
+  <div class="container">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    <div class="features">
+      {items.map(([heading, copy], i) => <article>
+        <span aria-hidden="true">{String(i+1).padStart(2,'0')}</span>
+        <h3>{heading}</h3>
+        <p>{copy}</p>
+      </article>)}
+    </div>
+    <aside><strong>Need hands-on help in the DMV?</strong> We schedule workstation rollouts and network hardware installation in DC, Maryland and Northern Virginia. Visits are quoted separately and require written approval. <a href="/services/#pricing">View on-site rates →</a></aside>
+  </div>
+</section>
+<style>
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.25rem; margin:2rem 0; }
+  article { background:white; padding:1.5rem; border-radius:var(--sr-radius-md); }
+  span { display:block; margin-bottom:.8rem; color:var(--sr-deep-teal); font:700 1rem var(--sr-font-heading); }
+  p:last-child { margin:0; color:var(--sr-muted-on-light); }
+  aside { border-left:3px solid var(--sr-deep-teal); padding-left:1.25rem; }
+</style>

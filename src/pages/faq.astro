@@ -36,7 +36,7 @@ const topics = [
     questions: [
       { q: 'What does managed IT cost?', a: plan.name + ' costs $' + plan.price + ' per user per month. ' + plan.priceNote + ' Complete onboarding costs one month’s fee.' },
       { q: 'What if we have fewer than 10 users?', a: 'We offer two options for smaller teams.',
-        points: smallOffice.map(o => o.name + ' • ' + o.price + '. ' + o.scope + '.') },
+        points: smallOffice.map(o => o.name + ' • ' + o.price + '. ' + o.scope + '.'), link: '/under-10-users/', label: 'Compare options for 1–9 users' },
       { q: 'How long does it take to switch providers?', a: 'We run the switch. ' + onboarding.summary },
       { q: 'What happens if we want to leave?', a: contract.summary, note: coverage.ownership, link: '/services/#terms', label: 'Read the full terms summary' },
       { q: 'Do you support Google Workspace?', a: 'Yes. We specialize in Microsoft 365 and Azure and fully support Google Workspace from day one. We manage both Windows and macOS devices.' },

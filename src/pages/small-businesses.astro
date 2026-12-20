@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import BusinessFeatures from '../components/BusinessFeatures.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import hero from '../assets/photos/services-hero-team.jpg';
+import support from '../assets/photos/steady-helpdesk-headset.jpg';
+import hybrid from '../assets/photos/who-hybrid-video-call.jpg';
+import { plan } from '../config/offer';
+import { site } from '../config/site';
+
+const included = [
+  ['Remote help desk', 'Call, email or use the portal for password lockouts, software crashes, printer issues and cloud permissions. Our team starts with your documented setup.'],
+  ['Security from day one', 'We include 24/7 managed detection and response (MDR), endpoint protection, operating system and app patching, phishing defenses and multi-factor authentication.'],
+  ['Microsoft 365 and Google Workspace', 'We manage email, Teams or Meet, SharePoint or Drive, licenses and permissions. We configure SPF, DKIM and DMARC to help protect your email domain against spoofing.'],
+  ['Backups you can verify', 'We document what your backup covers, automate cloud backups and test recovery. Monthly samples and quarterly full restore tests give you results and recovery times you can check.'],
+  ['Practical rules for AI', 'We help you decide which tools staff can use and what information should stay out of prompts, including financial records and confidential client details.'],
+  ['Every hire and departure', 'We use repeatable checklists to prepare devices and accounts for a new hire’s first day and revoke access when someone leaves.'],
+];
+---
+<Base title="Managed IT Services for Small Businesses in DC, MD & VA"
+  description="Security-first, remote-first managed IT for small businesses. Flat-rate pricing, Microsoft 365 & Google Workspace management, tested backups, and fast support.">
+  <PageHero eyebrow="Small business IT" title="Managed IT Services Built for Growing Small Businesses"
+    lede="Get flat-rate support and plain-English answers. We manage devices, cloud accounts, backups and security across Washington, DC, Maryland, Northern Virginia and remote offices along the East Coast."
+    image={hero} imageAlt="Colleagues reviewing work around a laptop">
+    <a class="btn btn--cta" href={site.checkBookingUrl || '/free-it-check/#book'}>Book Your Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href="#pricing">View Transparent Pricing</a>
+  </PageHero>
+
+  <section class="container section split">
+    <div>
+      <p class="eyebrow">When your team outgrows ad-hoc support</p>
+      <h2>Who handles IT when everyone has a day job?</h2>
+      <p class="lede">Your most tech-savvy employee spends hours fixing laptops. A repair vendor steps in when something breaks. In between, important questions go unanswered.</p>
+      <ul>
+        <li>When did someone last restore files from a backup?</li>
+        <li>Can former employees still open shared folders?</li>
+        <li>Can you document the controls your cyber insurer asks about?</li>
+        <li>Are staff putting client data into unapproved AI tools?</li>
+        <li>What will the next support ticket cost?</li>
+      </ul>
+    </div>
+    <Photo image={support} alt="A support specialist wearing a headset at her desk" label="Remote support" ratio="4x3" />
+  </section>
+  <BusinessFeatures eyebrow="Signal Ridge Complete" title="What your monthly plan covers" items={included} />
+
+  <section class="container section split">
+    <Photo image={hybrid} alt="A remote worker joining a video meeting from a laptop" label="Hybrid work" ratio="4x3" />
+    <div>
+      <p class="eyebrow">Remote-first support</p>
+      <h2>One standard across every office</h2>
+      <p>When a laptop stops syncing, we can start troubleshooting without waiting for a technician to drive over. Your team gets the same support, patching and security controls at home and in the office.</p>
+      <p>Our plan fits teams of 10–75 using Microsoft 365 or Google Workspace on modern Windows or Mac devices. You have one team responsible for routine maintenance, documentation and plain-English updates.</p>
+      <a class="text-link" href="/security/">Explore security standards →</a>
+    </div>
+  </section>
+
+  <section class="section section--dark" id="pricing">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Simple, transparent pricing</p>
+        <h2>{plan.name}</h2>
+        <p><strong>${plan.price}</strong> / user / month</p>
+        <p>{plan.priceNote}</p>
+      </div>
+      <div>
+        <p>Unlimited remote help during support hours, 24/7 MDR, cloud management, tested backups and AI guidance are included. Routine tickets carry no extra fee.</p>
+        <p><a href="/services/#pricing">View onboarding, licensing and project costs →</a></p>
+        <a class="btn btn--ghost-dark" href="/under-10-users/">Options for teams under 10 →</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand eyebrow="Free IT Check" title="Not Sure Where Your IT Actually Stands?"
+    lede="We’ll review your cloud security, backup health and biggest operational gaps. Keep the prioritized action list whether or not you hire us.">
+    <a class="btn btn--cta" href={site.checkBookingUrl || '/free-it-check/#book'}>Schedule Your Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href="/free-it-check/">What we review</a>
+  </CtaBand>
+</Base>
+<style>
+  #pricing { scroll-margin-top:5rem; }
+  strong { color:var(--sr-signal-teal); font:700 clamp(3rem,6vw,5rem)/1 var(--sr-font-heading); }
+  li + li { margin-top:.45rem; }
+</style>
