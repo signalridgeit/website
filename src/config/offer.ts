@@ -61,11 +61,15 @@ export const solo = {
 };
 export const smallOffice = [solo, startup];
 
-export const priceList = [
-  { item: 'Complete onboarding', price: "One month's fee, flat", rule: 'Quoted before signing' },
+export const dmvVisits = [
   { item: 'Scheduled on-site visit, DMV', price: '$175 per hour, 2-hour minimum', rule: 'Booked 3 business days ahead. No travel charge.' },
   { item: 'DMV on-site half day / full day', price: '$650 / $1,200', rule: 'For rollouts and office moves' },
   { item: 'Emergency on-site, same or next business day', price: '$265 per hour, 2-hour minimum', rule: 'Written approval before dispatch' },
+];
+
+export const priceList = [
+  { item: 'Complete onboarding', price: "One month's fee, flat", rule: 'Quoted before signing' },
+  ...dmvVisits,
   { item: 'Non-emergency after-hours on-site', price: '$350 per hour, 2-hour minimum', rule: 'Written approval before dispatch' },
   { item: 'Non-emergency after-hours remote', price: '$225 per hour, 1-hour minimum', rule: 'Written approval before work starts' },
   { item: 'Projects', price: 'Fixed fee', rule: 'Written quote, approved before work starts' },

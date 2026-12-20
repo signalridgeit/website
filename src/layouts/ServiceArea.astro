@@ -1,0 +1,106 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { plan, coverage, dmvVisits } from '../config/offer';
+import localTeam from '../assets/photos/services-steady-help.jpg';
+import metroTeam from '../assets/photos/who-professional-office.jpg';
+import remote from '../assets/photos/remote-video-session.jpg';
+import planning from '../assets/photos/services-start-setup.jpg';
+
+interface Props { area: 'local' | 'metro' }
+const local = Astro.props.area === 'local';
+const region = local ? 'Southern Maryland' : 'the DMV';
+const locations = local
+  ? ['Calvert County, MD', 'Charles County, MD', 'St. Mary’s County, MD']
+  : ['Washington, DC', 'Montgomery County, MD', 'Prince George’s County, MD', 'Arlington, VA', 'Fairfax, VA', 'Alexandria, VA'];
+const description = local
+  ? 'Remote-first IT support, managed security and tested backups for small offices in Calvert, Charles and St. Mary’s counties. Based in Southern Maryland.'
+  : 'Managed IT for hybrid teams across Washington, DC, suburban Maryland and Northern Virginia. Get remote support, cloud security and help planning office moves.';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'Service',
+  name: 'Managed IT services in ' + region,
+  provider: { '@id': site.url + '/#business' },
+  url: new URL(Astro.url.pathname, site.url).href,
+  serviceType: 'Managed IT support and security',
+  areaServed: locations,
+  description,
+};
+---
+<Base title={local ? 'Managed IT Services in Southern Maryland' : 'Managed IT Services in Washington, DC, Maryland & Northern Virginia'} description={description} schema={[schema]}>
+  <PageHero eyebrow="Service areas" title={local ? 'Managed IT for Southern Maryland offices' : 'IT support across DC, Maryland and Northern Virginia'}
+    lede={local ? 'Based in Southern Maryland, we help small offices keep client files accessible, protect email and get everyday IT issues resolved remotely.' : 'Give staff at every location one support number, consistent security and access to the tools they need, whether they work from home or across the Potomac.'}
+    image={local ? localTeam : metroTeam} imageAlt={local ? 'Four colleagues reviewing a laptop together' : 'A team working around a conference table'}>
+    <a class="btn btn--cta" href={site.checkBookingUrl || '/free-it-check/#book'}>Request a Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href={site.phoneHref}>Call {site.phone}</a>
+  </PageHero>
+  <section class="coverage container">
+    <h2>{local ? 'Counties we serve' : 'DMV coverage'}</h2>
+    <ul>{locations.map(place => <li>{place}</li>)}</ul>
+    <a href={local ? '/dmv/' : '/southern-maryland/'}>{local ? 'Explore the wider DMV' : 'See Southern Maryland coverage'} →</a>
+  </section>
+  <section class="section section--mist">
+    <div class="container split">
+      <div><slot /></div>
+      <Photo image={local ? remote : planning} alt={local ? 'A man joining a video call on a laptop' : 'Two colleagues looking at a laptop together'} label="Office support" ratio="4x3" />
+    </div>
+  </section>
+  <section class="section container">
+    <div class="split">
+      <div>
+        <p class="eyebrow">Remote support and on-site visits</p>
+        <h2>{local ? 'When do we come to your office?' : 'Planning a rollout or office move?'}</h2>
+        <p>{local ? 'Account lockouts, email problems and file permissions can usually be handled remotely. If a workstation needs physical setup or a network device needs replacing, we confirm the scope, timing and cost with you first.' : 'We can prepare accounts, permissions and device policies remotely, then coordinate installation at each office. Share the addresses, headcount and target dates so we can quote the physical work.'}</p>
+        <p>{coverage.visits}</p>
+        <a class="text-link" href="/services/#pricing">Full pricing and after-hours rates →</a>
+      </div>
+      <dl>{dmvVisits.map(v => <div><dt>{v.item}</dt><dd><strong>{v.price}</strong><br />{v.rule}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="section section--dark">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Support hours</p>
+        <h2>{site.supportHours}</h2>
+        <p>For managed clients, {coverage.emergency}</p>
+        <p>Use your dedicated support line or portal for urgent incidents.</p>
+      </div>
+      <div>
+        <h2>{plan.name}</h2>
+        <p class="lede">${plan.price} per user per month · {plan.minimumUsers}-user minimum</p>
+        <p>Remote help desk, Microsoft 365 or Google Workspace administration, managed threat detection and tested backups are included.</p>
+        <div class="btn-row"><a href="/small-businesses/">Small business IT →</a><a href="/under-10-users/">Teams under 10 →</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section container faq">
+    <h2>Questions about IT in {region}</h2>
+    <slot name="questions" />
+    <a class="text-link" href="/contact/#message">Ask about your location →</a>
+  </section>
+  <CtaBand eyebrow="Free IT Check" title={local ? 'Can you recover your office files?' : 'Do all your locations have the same protection?'}
+    lede="Start with a 15-minute call. We’ll review your cloud settings, access controls and backup coverage with you and leave you a prioritized scorecard.">
+    <a class="btn btn--cta" href="/free-it-check/">See what we check →</a>
+    <a class="btn btn--ghost-dark" href={site.phoneHref}>{site.phone}</a>
+  </CtaBand>
+</Base>
+<style>
+  .coverage { padding-block:2.5rem; }
+  .coverage h2 { font-size:1.5rem; }
+  .coverage ul { display:flex; flex-wrap:wrap; gap:.75rem 1.75rem; padding:0; list-style:none; }
+  .coverage li { border-left:3px solid var(--sr-deep-teal); padding-left:.7rem; font-weight:600; }
+  .coverage a, .btn-row a { font-size:1rem; font-weight:600; }
+  dl { margin:0; padding:1.5rem; background:var(--sr-mist); border-radius:var(--sr-radius-md); }
+  dl div + div { border-top:1px solid var(--sr-border-light); margin-top:1rem; padding-top:1rem; }
+  dt { font:600 1.2rem var(--sr-font-heading); }
+  dd { margin:.35rem 0 0; color:var(--sr-muted-on-light); }
+  dd strong { color:var(--sr-deep-teal); }
+  .section--dark h2 { font-size:clamp(1.6rem,3vw,2.25rem); }
+  .faq { max-width:880px; }
+  .faq :global(details) { border-bottom:1px solid var(--sr-border-light); }
+  .faq :global(summary) { cursor:pointer; padding-block:1.2rem; font:600 1.2rem/1.35 var(--sr-font-heading); }
+  .faq :global(summary:hover) { color:var(--sr-deep-teal); }
+  .faq .text-link { margin-top:1.5rem; }
+</style>

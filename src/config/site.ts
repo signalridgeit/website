@@ -24,7 +24,6 @@ export const site = {
   emergencyCover: '24/7 for office-wide outages and security incidents',
   serviceArea: 'Southern Maryland and the DC/MD/VA region',
   remoteArea: 'remote clients anywhere on the East Coast',
-  serviceCounties: '[SERVICE COUNTIES AND CITIES]',
   bookingUrl: '', // [BOOKING LINK: Microsoft Bookings or Calendly]
 
   founder: {

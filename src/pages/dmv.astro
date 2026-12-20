@@ -1,0 +1,27 @@
+---
+import ServiceArea from '../layouts/ServiceArea.astro';
+import { coverage } from '../config/offer';
+---
+<ServiceArea area="metro">
+  <p class="eyebrow">Hybrid and multi-office teams</p>
+  <h2>One support team for both sides of the commute</h2>
+  <p>A new associate might start in DC, work from home in Montgomery County and meet clients in Alexandria. We prepare the account and laptop so the right files and applications are available from day one.</p>
+  <h3>Consistent access across locations</h3>
+  <p>We manage Microsoft 365 or Google Workspace permissions, enforce multi-factor authentication and keep Windows and Mac devices patched wherever staff work. <a href="/security/#cloud">See our cloud protections</a>.</p>
+  <h3>Clear responsibility when a site goes offline</h3>
+  <p>We document each office’s equipment, internet providers and key contacts. If an outage affects a whole office, our emergency team can coordinate with the carrier and keep the ticket open until it’s resolved.</p>
+  <Fragment slot="questions">
+    <details>
+      <summary>Can you support staff outside the DC metro area?</summary>
+      <p>{coverage.region} {coverage.travel} Our <a href="/services/#pricing">price list</a> explains how we quote future partner visits.</p>
+    </details>
+    <details>
+      <summary>Does the emergency response target mean someone will arrive in 15 minutes?</summary>
+      <p>No. The 15-minute target covers the first response to a security incident or office-wide outage. Physical dispatch is separate, requires written approval and is available the same or next business day.</p>
+    </details>
+    <details>
+      <summary>Can we see which locations need attention?</summary>
+      <p>We document the setup at each site and report open issues, response times and backup status every Monday. Quarterly reviews give us time to plan hardware replacements and costs across offices.</p>
+    </details>
+  </Fragment>
+</ServiceArea>
