@@ -17,17 +17,19 @@ export const coverage = {
   ownership: 'Your tenant, domains, licenses, admin accounts and runbook stay in your name. You own your data and get 30 days of free offboarding help.',
 };
 
+const disclosure = 'Every client receives the current AI tool list and data-handling exhibit in writing with their agreement. We give you advance notice before adding any new tool.';
+
 export const ai = {
   rule: 'AI drafts, a human approves, and client data never trains anyone’s model.',
   commitments: [
-    'We use only paid business or enterprise plans.',
-    'We exclude client data from model training.',
-    'We keep secrets, credentials and personal records out of prompts.',
-    'We work inside your tenant whenever possible.',
-    'An engineer reviews and approves every production change before it runs.',
-    'We bind subcontractors to these same rules.',
+    'We use only paid business or enterprise plans whose terms exclude training on customer data.',
+    'We keep passwords, encryption keys, recovery codes and sensitive personal records out of prompts.',
+    'We work inside your tenant whenever possible so your own access controls apply.',
+    'An engineer reviews, tests and approves every AI-generated change before applying it to live systems.',
+    disclosure,
+    'Our help desk partner, on-call engineers and subcontractors sign and follow the same policy.',
   ],
-  disclosure: 'Every client receives the current AI tool list and data-handling exhibit in writing with their agreement. We give you advance notice before adding any new tool.',
+  disclosure,
 };
 
 export const smallOffice = [

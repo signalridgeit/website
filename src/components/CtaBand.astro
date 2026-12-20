@@ -22,8 +22,10 @@ const {
     <h2 id="cta-title">{title}</h2>
     <p class="lede">{lede}</p>
     <div class="btn-row">
+      <slot>
       <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
       <a href="/contact/" class="btn btn--ghost-dark">Talk to an engineer</a>
+      </slot>
     </div>
   </div>
 </section>

@@ -1,9 +1,165 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../config/site';
+import { ai, contract, coverage, plan, promises, responseTargets, smallOffice } from '../config/offer';
+import team from '../assets/photos/who-professional-office.jpg';
+import monitors from '../assets/photos/smart-colleagues-screens.jpg';
+import phone from '../assets/photos/services-secure-mfa.jpg';
+import engineer from '../assets/photos/services-smart-engineer.jpg';
+import colleagues from '../assets/photos/why-team-laptop.jpg';
+
+const emergency = responseTargets.find(t => t.level === 'Emergency')!;
+const credit = promises.find(p => p.title === 'Response credit')!;
+const baseline = [
+  ['Endpoint protection and patching', 'We continuously monitor managed Windows and macOS devices, apply operating system and app updates, and respond to threats.'],
+  ['Managed detection and response', 'We watch for suspicious activity around the clock and take action to contain incidents.'],
+  ['Email and DNS filtering', 'Filters help block phishing messages, malicious attachments and links to dangerous sites.'],
+  ['Identity and access', 'We require multi-factor authentication (MFA) on every account and review access policies quarterly.'],
+  ['Cloud backups', 'We back up Microsoft 365 or Google Workspace automatically and test recovery on a fixed schedule.'],
+  ['Staff training', 'Regular training and simulated phishing exercises help your team recognize suspicious requests.'],
+  ['Emergency support', coverage.emergency],
+  ['Policies and insurance records', 'You get a starter AI acceptable-use policy and an annual summary of your security controls to share with your insurer. The summary does not certify compliance.'],
+];
+const tests = [
+  ['Before go-live', 'For established offices, we configure backups and run the first restore test in week two. Every client must pass that test before go-live.'],
+  ['Every month', 'We restore a sample of your organization’s data and check that the recovered files are usable.'],
+  ['Every quarter', 'We perform a full test restore of one mailbox, site or server.'],
+  ['Every Monday', 'Your one-screen email shows backup status, the latest pass/fail results and the actual time each restore took.'],
+];
 ---
-<PageStub
-  title="Our Security Approach"
-  eyebrow="Security"
-  heading="Security first, by default."
-  intro="How we protect your organization, and how we use AI automation with a human always in charge."
-/>
+<Base title="Managed IT Security for Southern Maryland and the DMV" description="Explore managed detection and response, cloud security, tested backups and human oversight of AI for small offices in Southern Maryland and the DMV.">
+  <PageHero eyebrow="Managed IT security" title="Security isn’t an add-on. It’s the foundation."
+    lede="Every client gets the same security controls, 24/7 incident response and tested backups for one flat monthly rate. Every Monday, we email you the results in plain English."
+    image={team} imageAlt="Colleagues working together around a conference table">
+    <a href="#included" class="btn btn--cta">See what’s included ↓</a>
+    <a href="/services/#pricing" class="btn btn--ghost-dark">View plans and pricing</a>
+  </PageHero>
+
+  <nav class="container topics" aria-label="Security topics">
+    <a href="#response">Incident response</a><a href="#cloud">Cloud accounts</a>
+    <a href="#recovery">Recovery</a><a href="#ai">AI and data</a>
+    <a href="#access">Our access</a><a href="#requirements">Client requirements</a>
+  </nav>
+
+  <section id="included" class="section section--mist">
+    <div class="container">
+      <p class="eyebrow">Included from day one</p>
+      <h2>One security standard for every plan</h2>
+      <p class="lede">{plan.name} (${plan.price} per user per month, {plan.minimumUsers}-user minimum) and {smallOffice[0].name} both include all eight protections.</p>
+      <div class="baseline">
+        {baseline.map(([title, body]) => <div><h3>{title}</h3><p>{body}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="response" class="section section--dark">
+    <div class="container split split--reverse">
+      <div class="split__media">
+        <Photo image={monitors} alt="Two colleagues reviewing work at a monitor" label="Technical review" ratio="4x3" />
+      </div>
+      <div>
+        <p class="eyebrow">24/7 incident response</p>
+        <h2>Managed detection and response (MDR)</h2>
+        <p>We look for unusual sign-ins, unauthorized scripts and signs of ransomware. When a device shows signs of compromise, we can isolate it to help contain the incident.</p>
+        <p>Our emergency line escalates incidents directly to an on-call engineer. {coverage.emergency}</p>
+        <div class="target"><strong>{emergency.time}</strong> Emergency first-response target</div>
+        <p>{credit.text} We apply the credit automatically.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="cloud" class="section">
+    <div class="container split">
+      <Photo image={phone} alt="A man checking his phone beside a laptop" label="Cloud access" ratio="4x3" />
+      <div>
+        <p class="eyebrow">Cloud protection</p>
+        <h2>Microsoft 365 and Google Workspace</h2>
+        <p>We specialize in Microsoft 365, including Entra, Intune and Defender. We fully support Google Workspace from day one.</p>
+        <ul class="checks">
+          <li>We set up MFA and conditional access during onboarding and review both every quarter.</li>
+          <li>Email and DNS filters help catch spoofed messages and fake sign-in pages.</li>
+          <li>We grant access when employees join and revoke it when they leave.</li>
+          <li>We enroll new computers in cloud management so security policies apply at first sign-in.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="recovery" class="section section--mist">
+    <div class="container">
+      <p class="eyebrow">Backup testing and recovery</p>
+      <h2>Can you get your files back?</h2>
+      <p class="lede">A completed backup tells you a copy exists. A restore test shows what you can recover and how long it takes.</p>
+      <ol class="steps">{tests.map(([title, body]) => <li class="step"><h3>{title}</h3><p>{body}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <section id="ai" class="section">
+    <div class="container split split--reverse">
+      <div class="split__media">
+        <Photo image={engineer} alt="A woman working at a laptop beside a monitor" label="Engineer review" ratio="4x3" />
+      </div>
+      <div>
+        <p class="eyebrow">Six written AI commitments</p>
+        <h2>{ai.rule}</h2>
+        <p>AI helps us summarize tickets, draft Monday reports and write scripts that we test in our lab. Every agreement includes these six commitments.</p>
+        <ol>{ai.commitments.map(item => <li>{item}</li>)}</ol>
+        <p>We also give your staff a tailored starter policy for using AI without exposing confidential or privileged information.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="access" class="section section--dark">
+    <div class="container split">
+      <Photo image={colleagues} alt="Colleagues reviewing a laptop together" label="Team review" ratio="4x5" />
+      <div>
+        <p class="eyebrow">Our administrative access</p>
+        <h2>Who can access your systems?</h2>
+        <p>Each technician uses a named account with MFA. We prohibit shared admin passwords and limit delegated permissions to the task at hand. Every month we review access logs to check who accessed what and why.</p>
+        <h3>Our team and field partners</h3>
+        <p>Everyone with access to your account is based in North America. Our partner agreements require that location and strict confidentiality.</p>
+        <p>We require background checks, proof of insurance and signed confidentiality terms for field technicians. They retain no credentials when the work ends.</p>
+        <h3>You own everything</h3>
+        <p>Signal Ridge carries cyber and professional liability insurance. {coverage.ownership}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements" class="section">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Client security requirements</p>
+        <h2>What we ask of every client</h2>
+        <p>We work with commercial small businesses, nonprofits, law firms and professional offices, primarily teams of 10–75.</p>
+        <p>We don’t support organizations that handle Controlled Unclassified Information (CUI) or require CMMC Level 2 compliance.</p>
+      </div>
+      <ul class="checks">{contract.minimumStandards.map(item => <li>{item}</li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand eyebrow="Talk with our founder" title="Ready for IT security you don’t have to chase down?"
+    lede="Spend 20 minutes with Imhotep Yakub discussing where your setup stands and what to protect first. No sales pitch.">
+    {site.bookingUrl ? <a class="btn btn--cta" href={site.bookingUrl}>Schedule a Call</a> : <span class="ph">[Schedule a Call — booking link pending]</span>}
+    <a class="btn btn--ghost-dark" href="/services/#pricing">View Our Plan &amp; Pricing</a>
+  </CtaBand>
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 5rem; }
+  .topics { display:flex; flex-wrap:wrap; gap:.25rem 1.6rem; padding-block:1rem; }
+  .topics a { display:flex; align-items:center; min-height:44px; font-weight:600; font-size:.95rem; }
+  .baseline { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); column-gap:4rem; }
+  .baseline div { padding-block:1.6rem; border-top:1px solid var(--sr-border-light); }
+  .baseline p { margin:0; color:var(--sr-muted-on-light); }
+  .target { display:grid; border-left:3px solid var(--sr-signal-teal); padding-left:1rem; margin-block:1.5rem; }
+  .target strong { color:var(--sr-signal-teal); font:700 2.5rem var(--sr-font-heading); }
+  .steps { margin-top:2rem; }
+  .steps .step { background:white; }
+  #ai ol { padding-left:1.4rem; }
+  #ai li { margin-bottom:.8rem; padding-left:.35rem; }
+  #ai li::marker { font-weight:600; color:var(--sr-deep-teal); }
+  .ph { align-self:center; }
+</style>
