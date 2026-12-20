@@ -4,15 +4,46 @@
  * Keep the website and the client agreement in the same words: change them here.
  */
 
+import { site } from './site';
+
+export const coverage = {
+  region: 'Serving the DMV and remote-first offices across the East Coast (Eastern Time).',
+  travel: 'For East Coast offices outside the DMV, we travel to you once for in-person onboarding at our expense. We arrange vetted local partners for future on-site work.',
+  platforms: 'Microsoft 365 specialists, with full day-one support for Google Workspace.',
+  emergency: '24/7 remote emergency response is included at no extra charge for office-wide outages and security incidents.',
+  visits: 'We resolve most issues remotely at no extra charge. We only dispatch someone on-site with your written approval.',
+  backup: 'For each client, we restore a sample every month and fully restore one mailbox, site or server every quarter. Your report shows the pass/fail result and actual restore time for each test.',
+  reviews: 'No standing weekly calls. We email a one-screen report every Monday and meet for 30 minutes on days 30, 60 and 90. Each 30-minute quarterly review covers what happened, what’s coming and what it will cost.',
+  ownership: 'Your tenant, domains, licenses, admin accounts and runbook stay in your name. You own your data and get 30 days of free offboarding help.',
+};
+
+export const ai = {
+  rule: 'AI drafts, a human approves, and client data never trains anyone’s model.',
+  commitments: [
+    'We use only paid business or enterprise plans.',
+    'We exclude client data from model training.',
+    'We keep secrets, credentials and personal records out of prompts.',
+    'We work inside your tenant whenever possible.',
+    'An engineer reviews and approves every production change before it runs.',
+    'We bind subcontractors to these same rules.',
+  ],
+  disclosure: 'Every client receives the current AI tool list and data-handling exhibit in writing with their agreement. We give you advance notice before adding any new tool.',
+};
+
+export const smallOffice = [
+  { name: 'Signal Ridge Solo', price: '$199/month', scope: 'For one person' },
+  { name: 'New Business Setup', price: '$750', scope: 'For up to 3 people' },
+];
+
 export const plan = {
   name: 'Signal Ridge Complete',
   price: 149,
   unit: 'per user per month',
   minimumUsers: 10,
-  priceNote: 'Minimum 10 users. Price locked for the initial term.',
+  priceNote: '10-user minimum. Security included. Price locked for the initial term.',
   included: [
     'Unlimited remote support during help desk hours',
-    '24/7 response to outages and security incidents, at no extra charge when handled remotely',
+    coverage.emergency,
     'Microsoft 365 or Google Workspace administration, including adding and removing staff',
     'Endpoint protection with managed detection and response, patching, email filtering and DNS filtering',
     'MFA and Conditional Access baseline, reviewed quarterly',
@@ -26,12 +57,12 @@ export const plan = {
 };
 
 export const priceList = [
-  { item: 'Onboarding', price: "One month's fee, flat", rule: 'Quoted before signing' },
-  { item: 'Scheduled on-site visit, DMV', price: '$175 per hour, 2-hour minimum', rule: 'Booked 3 business days ahead; no travel charge' },
-  { item: 'On-site half day / full day', price: '$650 / $1,200', rule: 'For rollouts and office moves' },
-  { item: 'Emergency on-site, same or next business day', price: '$265 per hour, 2-hour minimum', rule: 'You approve before dispatch' },
-  { item: 'After-hours or weekend on-site', price: '$350 per hour, 2-hour minimum', rule: 'You approve before dispatch' },
-  { item: 'After-hours remote work that is not an emergency', price: '$225 per hour, 1-hour minimum', rule: 'You approve before work starts' },
+  { item: 'Complete onboarding', price: "One month's fee, flat", rule: 'Quoted before signing' },
+  { item: 'Scheduled on-site visit, DMV', price: '$175 per hour, 2-hour minimum', rule: 'Booked 3 business days ahead. No travel charge.' },
+  { item: 'DMV on-site half day / full day', price: '$650 / $1,200', rule: 'For rollouts and office moves' },
+  { item: 'Emergency on-site, same or next business day', price: '$265 per hour, 2-hour minimum', rule: 'Written approval before dispatch' },
+  { item: 'Non-emergency after-hours on-site', price: '$350 per hour, 2-hour minimum', rule: 'Written approval before dispatch' },
+  { item: 'Non-emergency after-hours remote', price: '$225 per hour, 1-hour minimum', rule: 'Written approval before work starts' },
   { item: 'Projects', price: 'Fixed fee', rule: 'Written quote, approved before work starts' },
   { item: 'Hardware and third-party software', price: 'Cost plus 10%', rule: 'Quoted in advance' },
   { item: 'Microsoft and Google licenses', price: "Publisher's list price", rule: 'No markup' },
@@ -42,18 +73,20 @@ export const promises = [
   { title: 'No surprise invoices', text: 'Nothing outside the plan is billed without a written quote you approved first. If it was not approved, it is free.' },
   { title: '90-day exit', text: 'Leave in the first 90 days with 30 days’ notice and no fee.' },
   { title: 'Response credit', text: 'Each missed emergency response target earns a 5% credit on that month’s fee, up to 25%.' },
-  { title: 'You own everything', text: 'Admin accounts, licenses, domains and the runbook are in your name and handed over on exit, with 30 days of offboarding help at no charge.' },
+  { title: 'You own everything', text: coverage.ownership },
   { title: 'Emergencies are not a profit center', text: 'Remote emergency response is included at any hour.' },
 ];
 
+
+
 export const standards = [
-  { label: 'Help desk hours', value: '9am to 5pm ET, Monday to Friday' },
+  { label: 'Help desk hours', value: site.supportHours },
   { label: 'Emergency line', value: '24/7 for an office-wide outage or a security incident' },
   { label: 'First response', value: 'Emergency 15 minutes, urgent 1 hour, routine 4 business hours' },
-  { label: 'Backup restore tests', value: 'Monthly sample restore; quarterly full restore of one mailbox, site or server, with the result and restore time in your report' },
+  { label: 'Backup restore tests', value: coverage.backup },
   { label: 'Weekly report', value: 'One screen every Monday: tickets, response times, open items, security and backup status, decisions needed' },
   { label: 'Ticket feedback', value: 'One-click rating on every closed ticket; any poor rating gets a call from the founder within one business day' },
-  { label: 'Check-ins', value: '30 minutes at day 30, 60 and 90, then a quarterly review' },
+  { label: 'Check-ins', value: coverage.reviews },
   { label: 'Repeat issues', value: 'Anything that recurs three times in 30 days gets a root-cause fix' },
   { label: 'Never explain twice', value: 'Every ticket opens with your setup summary from the runbook' },
 ];
@@ -65,7 +98,7 @@ export const responseTargets = [
 ];
 
 export const onboarding = {
-  summary: 'Up to three weeks, longer only if your outgoing provider is slow to hand over. You get a status update every Friday, and daily during cutover week.',
+  summary: 'Allow up to 3 weeks for established offices and 5 business days for brand-new businesses. We handle the handoff with your outgoing provider. If they stall, we recover access directly with your authorization. Expect Friday updates and daily updates during cutover week.',
   steps: [
     { n: 'Week 0', title: 'Paperwork', text: 'Signed agreement, a letter of authorization you send to your outgoing provider, and the access request list.' },
     { n: 'Week 1', title: 'Discovery', text: 'Scripted Microsoft 365 or Google Workspace and network assessment, device inventory, and the first draft of your runbook.' },
@@ -75,7 +108,7 @@ export const onboarding = {
 };
 
 export const contract = {
-  summary: 'A 12-month initial term that rolls to month-to-month, with a no-fee exit in the first 90 days.',
+  summary: 'The initial 12-month term rolls over to month-to-month. During the first 90 days, you can exit with 30 days’ notice and no fee.',
   terms: [
     { label: 'Initial term', value: '12 months, then month-to-month' },
     { label: 'Early exit', value: 'No fee in the first 90 days, with 30 days’ notice' },
@@ -83,7 +116,7 @@ export const contract = {
     { label: 'After the initial term', value: 'Either side may end with 60 days’ notice' },
     { label: 'Price changes', value: 'None in the initial term; after that, at most once a year with 60 days’ notice, capped at 5% plus any vendor increase passed through at cost' },
     { label: 'Billing', value: 'Monthly in advance by ACH autopay; user count trued up each month' },
-    { label: 'Your data', value: 'You own your data, accounts, licenses and runbook; we return everything on exit' },
+    { label: 'You own everything', value: coverage.ownership },
   ],
   minimumStandards: [
     'MFA on every account, with no exceptions for owners',

@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import photo from '../assets/photos/remote-video-session.jpg';
+import { site } from '../config/site';
+import { ai, contract, coverage, onboarding, plan, priceList, responseTargets, smallOffice } from '../config/offer';
+
+const topics = [
+  {
+    id: 'support', title: 'Support and on-site visits',
+    questions: [
+      { q: 'When can I call, and how quickly will someone respond?',
+        a: 'Our help desk is open ' + site.supportHours + '. ' + coverage.emergency,
+        points: responseTargets.map(t => t.level + ' • ' + t.time + ' for a first response. ' + t.note + '.'),
+        note: 'Your weekly report shows actual response times.' },
+      { q: 'Can you send someone to our office?',
+        a: coverage.visits,
+        points: priceList.filter(p => p.item.toLowerCase().includes('on-site') && !p.item.includes('after-hours')).map(p => p.item + ' • ' + p.price + '. ' + p.rule + '.') },
+      { q: 'What happens after hours?', a: coverage.emergency,
+        points: priceList.filter(p => p.item.includes('after-hours')).map(p => p.item + ' • ' + p.price + '.'),
+        note: 'We need written approval before starting non-emergency work or dispatching a technician.' },
+      { q: 'Who answers the phone?', a: 'Our North America-based help desk sees your setup notes when each ticket opens. If an issue comes up three times in 30 days, we investigate and fix the underlying cause.' },
+    ],
+  },
+  {
+    id: 'reporting', title: 'Backups and reporting',
+    questions: [
+      { q: 'How do I know my backups work?', a: coverage.backup },
+      { q: 'How much time should I set aside for meetings?', a: coverage.reviews,
+        note: 'The email shows tickets, response times, backup and security status, and decisions we need from you.' },
+    ],
+  },
+  {
+    id: 'getting-started', title: 'Plans and onboarding',
+    questions: [
+      { q: 'What does managed IT cost?', a: plan.name + ' costs $' + plan.price + ' per user per month. ' + plan.priceNote + ' Complete onboarding costs one month’s fee.' },
+      { q: 'What if we have fewer than 10 users?', a: 'We offer two options for smaller teams.',
+        points: smallOffice.map(o => o.name + ' • ' + o.price + '. ' + o.scope + '.') },
+      { q: 'How long does it take to switch providers?', a: 'We run the switch. ' + onboarding.summary },
+      { q: 'What happens if we want to leave?', a: contract.summary, note: coverage.ownership, link: '/services/#terms', label: 'Read the full terms summary' },
+      { q: 'Do you support Google Workspace?', a: 'Yes. We specialize in Microsoft 365 and Azure and fully support Google Workspace from day one. We manage both Windows and macOS devices.' },
+      { q: 'Can you support our office outside the DMV?', a: coverage.region + ' ' + coverage.travel },
+      { q: 'When might another provider be a better fit?', a: 'Our service requires multi-factor authentication for everyone. If you need weekly on-site staffing, occasional repairs for an office of 10 or more, or specialized CMMC Level 2 support for controlled unclassified information, our managed plan won’t meet those needs.' },
+    ],
+  },
+  {
+    id: 'ai', title: 'AI and client data',
+    questions: [
+      { q: 'How do you use AI and protect our information?', a: ai.rule, points: ai.commitments, note: ai.disclosure },
+    ],
+  },
+];
+---
+<Base title="Managed IT FAQ" description="Find answers about support hours, emergency response, on-site rates, backups, switching providers and how Signal Ridge IT handles client data.">
+  <PageHero eyebrow="Signal Ridge IT" title="Frequently asked questions" lede={coverage.emergency} image={photo} imageAlt="A professional on a video call at his desk">
+    <a class="btn btn--cta" href="/services/#pricing">See the full price list →</a>
+  </PageHero>
+  <div class="container section layout">
+    <nav aria-label="FAQ topics">
+      <p class="eyebrow">On this page</p>
+      {topics.map(t => <a href={'#' + t.id}>{t.title}</a>)}
+    </nav>
+    <div>
+      {topics.map(t => (
+        <section id={t.id}>
+          <h2>{t.title}</h2>
+          {t.questions.map(item => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+              {'points' in item && item.points && <ul>{item.points.map(point => <li>{point}</li>)}</ul>}
+              {'note' in item && item.note && <p>{item.note}</p>}
+              {'link' in item && item.link && <p><a href={item.link}>{item.label}</a></p>}
+            </details>
+          ))}
+        </section>
+      ))}
+    </div>
+  </div>
+  <CtaBand />
+</Base>
+
+<style>
+  .layout { display:grid; align-items:start; gap:clamp(2rem,5vw,5rem); }
+  nav { background:var(--sr-mist); padding:1.5rem; border-radius:var(--sr-radius-md); }
+  nav a { display:block; padding-block:.6rem; font-weight:600; }
+  section { scroll-margin-top:6rem; }
+  section + section { margin-top:3.5rem; }
+  h2 { font-size:clamp(1.8rem,3vw,2.5rem); }
+  details { border-bottom:1px solid var(--sr-border-light); color:var(--sr-muted-on-light); }
+  summary { display:flex; gap:1rem; justify-content:space-between; align-items:center; cursor:pointer; padding-block:1.25rem; color:var(--sr-ridge-night); font:600 1.2rem/1.35 var(--sr-font-heading); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--sr-deep-teal); font-size:1.5rem; }
+  details[open] summary::after { content:'−'; }
+  summary:hover, details[open] summary { color:var(--sr-deep-teal); }
+  li + li { margin-top:.5rem; }
+  @media(min-width:960px) {
+    .layout { grid-template-columns:18rem 1fr; }
+    nav { position:sticky; top:6rem; }
+  }
+</style>

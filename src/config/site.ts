@@ -16,7 +16,7 @@ export const site = {
   phoneHref: '', // e.g. 'tel:+13015550100' once supplied
   supportEmail: 'support@signalridgeit.com', // [CONFIRM mailbox is live]
   salesEmail: 'sales@signalridgeit.com', // [CONFIRM mailbox is live]
-  supportHours: '9am to 5pm ET, Monday to Friday',
+  supportHours: '8:00 AM – 6:00 PM ET, Monday–Friday',
   emergencyCover: '24/7 for office-wide outages and security incidents',
   serviceArea: 'Southern Maryland and the DC/MD/VA region',
   remoteArea: 'remote clients anywhere on the East Coast',

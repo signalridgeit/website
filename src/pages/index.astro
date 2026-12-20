@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { site } from '../config/site';
-import { plan } from '../config/offer';
+import { plan, coverage, ai, onboarding } from '../config/offer';
 
 import heroImg from '../assets/photos/hero-consultant-client.jpg';
 import secureImg from '../assets/photos/secure-engineer-client.jpg';
@@ -56,9 +56,9 @@ const commitments = [
 
 const steps = [
   { n: '01', title: 'Free IT Check', text: 'We review your security, backups, Microsoft 365 and devices, then walk you through what we found.' },
-  { n: '02', title: 'We run the switch', text: 'Up to three weeks: we collect access from your old provider, document everything and apply our security baseline. Updates every Friday.' },
+  { n: '02', title: 'We run the switch', text: onboarding.summary },
   { n: '03', title: 'Go live', text: 'Your staff get one support number. The help desk works from your runbook, so nobody explains their setup twice.' },
-  { n: '04', title: 'Report every Monday', text: 'A one-screen weekly report, check-ins at day 30, 60 and 90, then a 30-minute quarterly review.' },
+  { n: '04', title: 'Report every Monday', text: coverage.reviews },
 ];
 
 const audiences = [
@@ -85,8 +85,8 @@ const audiences = [
       <p class="eyebrow">Managed IT for Southern Maryland and the DMV</p>
       <h1 id="hero-title">Clear signal.<br /><span class="accent">Solid ground.</span></h1>
       <p class="lede">
-        Security-first managed IT for small offices. Fast remote help, Microsoft 365 or Google Workspace,
-        managed security and tested backups, for one flat price of ${plan.price} per user per month.
+        Managed IT for teams of 10–75. {coverage.platforms}
+        Security included at ${plan.price}/user/month with a {plan.minimumUsers}-user minimum.
       </p>
       <div class="btn-row">
         <a href="/free-it-check/" class="btn btn--cta">Book a Free IT Check <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -148,10 +148,10 @@ const audiences = [
         <p class="lede">Most IT problems do not need someone in a car. We fix them over a secure remote session, often while you are still on the phone.</p>
         <ul class="checks">
           <li>Phone, email or portal, {site.supportHours}</li>
-          <li>24/7 emergency line for office-wide outages and security incidents</li>
+          <li><strong>{coverage.emergency}</strong></li>
           <li>First response: emergency 15 minutes, urgent 1 hour, routine 4 business hours</li>
           <li>A North America-based team working from your runbook; nobody touching your account is offshore</li>
-          <li>Scheduled on-site visits at a published rate, never without your approval</li>
+          <li>{coverage.visits}</li>
         </ul>
         <a class="btn btn--primary" href="/services/#pricing">See the plan and pricing <span class="arrow" aria-hidden="true">&rarr;</span></a>
       </div>
@@ -188,7 +188,7 @@ const audiences = [
           <li>Multi-factor sign-in and Conditional Access on every account</li>
           <li>Managed endpoint protection on every device we support</li>
           <li>Microsoft 365 or Google Workspace configured to a documented, hardened baseline</li>
-          <li>Backups restore-tested every month, with the result in your report</li>
+          <li>{coverage.backup}</li>
           <li>Named accounts with MFA for everyone on our team, and no shared credentials</li>
         </ul>
         <a class="btn btn--ghost-dark" href="/security/">Read our security approach <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -207,8 +207,8 @@ const audiences = [
       </div>
       <div class="split__text">
         <p class="eyebrow">Smart automation</p>
-        <h2 id="ai-title">AI does the busywork. People stay in charge.</h2>
-        <p class="lede">We use AI-assisted tools to sort tickets, summarize issues and draft scripts and reports faster. AI drafts; a person approves. Nothing AI-written touches your systems until an engineer has reviewed it.</p>
+        <h2 id="ai-title">{ai.rule}</h2>
+        <p class="lede">{ai.disclosure} <a href="/services/#ai-policy">Read our six AI commitments</a></p>
         <div class="ai-points">
           <div>
             <h3>Faster triage</h3>
@@ -233,7 +233,7 @@ const audiences = [
       <div class="section-head">
         <p class="eyebrow">Who we help</p>
         <h2 id="who-title">Built for small offices on Microsoft 365 or Google Workspace.</h2>
-        <p class="lede">Across {site.serviceArea}, including <span class="ph">{site.serviceCounties}</span>, and {site.remoteArea}.</p>
+        <p class="lede">{coverage.region} {coverage.travel}</p>
       </div>
       <ul class="tiles">
         {audiences.map((a) => (
