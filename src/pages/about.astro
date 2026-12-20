@@ -1,9 +1,115 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import hero from '../assets/photos/services-steady-help.jpg';
+import meeting from '../assets/photos/who-nonprofit-team.jpg';
+import remote from '../assets/photos/who-hybrid-video-call.jpg';
+
+const principles = [
+  {
+    title: 'Remote-first support',
+    text: 'We handle everyday issues remotely so your team can get back to work without waiting for a visit. When a workstation setup or hardware change needs hands-on help, we agree on the cost with you before dispatch.',
+    href: '/services/#steady', link: 'How support works',
+  },
+  {
+    title: 'Security included in every plan',
+    text: 'We monitor and respond to threats, secure Microsoft 365 and Google Workspace, and limit administrative access. We test restores every month and show you the results.',
+    href: '/security/', link: 'Explore our security practices',
+  },
+  {
+    title: 'You own your IT',
+    text: 'Your domains, cloud tenants, documentation and data belong to you. We keep your runbook up to date so you have a record of how your systems work, even if you change providers.',
+    href: '/services/#terms', link: 'Read our ownership and exit terms',
+  },
+  {
+    title: 'Clear pricing and accountability',
+    text: 'A flat monthly rate covers your managed services. You approve extra work in writing. Monday reports and quarterly reviews keep you informed, and our agreement explains how we handle client data and use AI.',
+    href: '/services/#pricing', link: 'See the full price list',
+  },
+];
 ---
-<PageStub
-  title="About"
-  eyebrow="About"
-  heading="Why Signal Ridge IT exists."
-  intro="The background behind Signal Ridge IT and the people who answer when you call."
-/>
+<Base title="About Signal Ridge IT in Southern Maryland"
+  description="Meet founder Imhotep Yakub and learn how Signal Ridge IT supports small businesses, law firms and nonprofits across the DMV and East Coast.">
+  <PageHero eyebrow="About Signal Ridge IT" title="Reliable IT should be present, but invisible."
+    lede="We handle systems, security and day-to-day support behind the scenes so your team can focus on its work."
+    image={hero} imageAlt="Four colleagues gathered around a laptop">
+    <a class="btn btn--cta" href="#founder">Meet our founder ↓</a>
+    <a class="btn btn--ghost-dark" href="#approach">How we work</a>
+  </PageHero>
+
+  <section id="founder" class="section" aria-labelledby="story">
+    <div class="container story">
+      <div class="portrait">
+        <Photo ratio="4x5" alt={site.founder.name} label="Founder headshot pending" />
+        <p><strong>{site.founder.name}</strong> · {site.founder.title}</p>
+      </div>
+      <div>
+        <p class="eyebrow">Why Signal Ridge IT exists</p>
+        <h2 id="story">Built on two decades of hands-on engineering</h2>
+        <p class="lede">{site.founder.name} brings more than 20 years of experience in Windows systems engineering, cloud architecture and enterprise infrastructure.</p>
+        <p>As an engineer at Dataprise, Optimal Networks and Kesem Technology, Imhotep supported organizations across the DMV. He founded Signal Ridge IT so smaller offices could get the same careful planning, security and reliable operations as large enterprises.</p>
+        <p>We build and maintain environments across Microsoft 365, Google Workspace and Azure. We document how everything works, check for problems early and explain the decisions that need your attention in plain English.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach" class="section section--dark" aria-labelledby="work">
+    <div class="container">
+      <p class="eyebrow">How we work</p>
+      <h2 id="work">What you can expect from us</h2>
+      <div class="principles">
+        {principles.map((item, i) => (
+          <article>
+            <h3><span aria-hidden="true">0{i + 1}</span>{item.title}</h3>
+            <p>{item.text}</p>
+            <a class="text-link" href={item.href}>{item.link} →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" aria-labelledby="clients">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Who we serve</p>
+        <h2 id="clients">Based in Southern Maryland, serving the East Coast</h2>
+        <p class="lede">We partner with small businesses, nonprofits, law firms and professional offices, typically with 10 to 75 people.</p>
+        <p>We serve Washington, DC, Maryland and Virginia, along with remote-first teams throughout the East Coast. Our clients depend on reliable access to their files, privacy for sensitive information and prompt help when work stops.</p>
+        <a class="text-link" href="/faq/#support">Explore support hours and on-site options →</a>
+      </div>
+      <div class="mosaic">
+        <Photo image={meeting} class="mosaic__a" ratio="4x5" alt="Colleagues meeting around a conference table" label="Office meeting" />
+        <Photo image={remote} class="mosaic__b" ratio="1x1" alt="A remote participant joining a video call" label="Remote team" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand eyebrow="Discovery call" title="Ready for IT that stays out of your way?"
+    lede="Outgrowing ad-hoc support, switching providers or strengthening security? Talk with Imhotep about your current setup, what’s slowing your team down and whether Signal Ridge IT is the right fit.">
+    {site.bookingUrl ? <a class="btn btn--cta" href={site.bookingUrl}>Schedule a Discovery Call</a> : <span class="ph">[Schedule a Discovery Call — booking link pending]</span>}
+    <a class="btn btn--ghost-dark" href="/services/#pricing">View plans and pricing</a>
+  </CtaBand>
+</Base>
+
+<style>
+  section[id] { scroll-margin-top: 5rem; }
+  .story, .principles { display:grid; gap:clamp(2rem,5vw,4rem); }
+  .story { align-items:center; }
+  .portrait { width:min(100%, 23rem); margin-inline:auto; }
+  .portrait p { margin:1rem 0 0; }
+  .principles { row-gap:2.5rem; margin-top:3rem; }
+  article { border-top:1px solid var(--sr-muted-on-dark); padding-top:1.5rem; display:flex; flex-direction:column; }
+  article span { color:var(--sr-signal-teal); margin-right:1rem; }
+  article a { margin-top:auto; align-self:start; }
+  .mosaic { margin-bottom:2.5rem; }
+  .ph { align-self:center; }
+  @media(min-width: 800px) {
+    .story { grid-template-columns: 2fr 3fr; }
+    .principles { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width: 799px) { .portrait { order:2; } }
+</style>
