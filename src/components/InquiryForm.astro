@@ -4,7 +4,7 @@ import { sizes, platforms, clouds } from '../config/inquiries.js';
 interface Props { check?: boolean }
 const { check = false } = Astro.props;
 const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
-const enabled = Boolean(key && import.meta.env.PUBLIC_INQUIRIES_ENABLED === 'true');
+const enabled = site.formsEnabled;
 const kind = check ? 'check' : 'contact';
 const subject = check ? 'Free IT Check request' : 'Managed IT inquiry';
 ---
@@ -29,13 +29,13 @@ const subject = check ? 'Free IT Check request' : 'Managed IT inquiry';
     {enabled && <div class="cf-turnstile" data-sitekey={key} data-action={kind} data-size="flexible"></div>}
     <button class="btn btn--primary" type="submit">{check ? 'Request My Free IT Check' : 'Send Message'} <span aria-hidden="true">→</span></button>
   </fieldset>
-  <small>We keep your information confidential. We won’t sell your data, send spam or add you to automated marketing campaigns.</small>
+  <small>We keep your information confidential. We won’t sell your data, send spam or add you to automated marketing campaigns. <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></small>
 </form>
 {enabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <style>
   form { min-width:0; background:white; border-radius:var(--sr-radius-lg); box-shadow:var(--sr-shadow); padding:clamp(1rem,3vw,2.25rem); color:var(--sr-ridge-night); }
   form p, small { font-size:.9rem; line-height:1.55; color:var(--sr-muted-on-light); }
-  form .notice a { color:var(--sr-deep-teal); }
+  form .notice a, form small a { color:var(--sr-deep-teal); }
   .notice { padding:1rem; border-left:4px solid var(--sr-beacon-amber); background:var(--sr-mist); color:var(--sr-ridge-night); }
   .notice a,small { display:block; }
   .notice a { font-weight:600; }

@@ -1,0 +1,64 @@
+---
+import Base from './Base.astro';
+import { site } from '../config/site';
+interface Props {
+  title: string;
+  description: string;
+  topics: readonly (readonly [string, string])[];
+  updated: string;
+}
+const { title, description, topics, updated } = Astro.props;
+const date = new Date(updated).toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Base title={title} description={description}>
+  <header id="overview" class="section--dark">
+    <div class="container">
+      <p class="eyebrow">Signal Ridge IT</p>
+      <h1>{title}</h1>
+      <p class="lede">{description}</p>
+      <p class="stamp">Draft for review · Updated <time datetime={updated}>{date}</time></p>
+    </div>
+  </header>
+  <div class="container reading">
+    <nav aria-label="On this page">
+      <p class="eyebrow">On this page</p>
+      <ol>{topics.map(([id, heading]) => <li><a href={'#' + id}>{heading}</a></li>)}</ol>
+    </nav>
+    <article>
+      {topics.map(([id, heading]) => (
+        <section aria-labelledby={id}>
+          <h2 id={id} tabindex="-1">{heading}</h2>
+          <slot name={id} />
+        </section>
+      ))}
+      <aside>
+        <h2>Questions?</h2>
+        <p>Email <a href={`mailto:${site.inquiryEmail}`}>{site.inquiryEmail}</a>.</p>
+        <a href="#overview">Back to top ↑</a>
+      </aside>
+    </article>
+  </div>
+</Base>
+<style>
+  header { padding-block:clamp(3rem,7vw,5rem); scroll-margin-top:5rem; }
+  h1 { margin-bottom:.35em; }
+  .stamp { font-size:.93rem; margin:1.5rem 0 0; }
+  .reading { display:grid; gap:clamp(2rem,6vw,5rem); padding-block:clamp(2rem,6vw,5rem); align-items:start; }
+  nav,aside { background:var(--sr-mist); border-radius:var(--sr-radius-md); padding:1.5rem; }
+  nav { border-top:4px solid var(--sr-deep-teal); }
+  ol { margin:0; padding-left:1.5rem; }
+  nav a { display:block; padding-block:.45rem; font-weight:500; }
+  article { max-width:68ch; overflow-wrap:anywhere; }
+  section { padding-bottom:1.5rem; }
+  section + section { border-top:1px solid var(--sr-border-light); padding-top:2.25rem; }
+  h2 { scroll-margin-top:6rem; font-size:clamp(1.5rem,3vw,2rem); }
+  article :global(li + li) { margin-top:.65rem; }
+  .reading a:focus-visible, article :global(a:focus-visible) { outline-color:var(--sr-deep-teal); }
+  @media(min-width:900px) {
+    .reading { grid-template-columns: minmax(15rem, 1fr) 2.5fr; }
+  }
+  @media(min-width:900px) and (min-height:720px) {
+    nav { position:sticky; top:6rem; }
+  }
+  @media print { nav { display:none; } .reading { display:block; } }
+</style>

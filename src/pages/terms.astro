@@ -1,9 +1,56 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Legal from '../layouts/Legal.astro';
+import { site } from '../config/site';
+const topics = [
+  ['scope', 'Using this website'],
+  ['inquiries', 'Questions and support'],
+  ['check', 'Free IT Check'],
+  ['services', 'Pricing and agreements'],
+  ['acceptable-use', 'Acceptable use'],
+  ['ownership', 'Content and ownership'],
+  ['limitations', 'Site and review limits'],
+  ['updates', 'Changes to these terms'],
+] as const;
 ---
-<PageStub
-  title="Terms of Use"
-  eyebrow="Legal"
-  heading="Terms of Use"
-  intro="The terms that apply to using this website."
-/>
+<Legal title="Terms of Use" updated="2026-12-19" topics={topics}
+  description="These terms cover the Signal Ridge IT website, inquiries and the Free IT Check. Your signed agreement governs paid managed services.">
+  <div slot="scope">
+    <p>Signal Ridge IT provides this website to help you evaluate our services and contact our team. By using the site, you agree to these terms. If you disagree, please stop using it.</p>
+    <p>If you act for an organization, make sure you have authority to share its information and request the work you ask us to perform. Our <a href="/privacy/">Privacy Policy</a> describes how we handle information.</p>
+  </div>
+  <div slot="inquiries">
+    <p>Use the <a href="/contact/">Contact page</a> for general questions and new service inquiries. We aim to reply within one business day. Please provide accurate contact details and leave out credentials, recovery codes and confidential records.</p>
+    <p><strong>For urgent client incidents, use your dedicated support line or portal.</strong> A website inquiry does not open an emergency support ticket. Managed clients have 24/7 remote emergency response for office-wide outages and security incidents under their agreement.</p>
+  </div>
+  <div slot="check">
+    <p>The <a href="/free-it-check/">Free IT Check</a> includes an introductory call, a supervised remote review and a walkthrough of your scorecard. There is no fee or purchase obligation. You may keep the report and act on the findings yourself.</p>
+    <ul>
+      <li><strong>Authorization.</strong> We agree on the systems and scope with you before reviewing anything. Sending an inquiry alone gives us no permission to access your systems.</li>
+      <li><strong>Access.</strong> Your administrator can share a screen or grant temporary, auditable read-only access. Revoke temporary access when the review ends. Never send passwords by email.</li>
+      <li><strong>Scope.</strong> We review the settings and evidence available at the time. We make no changes and leave no software behind. Remediation and ongoing monitoring require a separate agreement.</li>
+    </ul>
+    <p>The scorecard helps prioritize improvements. It cannot identify every risk, verify every possible recovery scenario or certify regulatory compliance. It does not include penetration testing or a formal audit.</p>
+  </div>
+  <div slot="services">
+    <p>The <a href="/services/#pricing">price list</a> describes our plans, minimums and rates for additional work. Asking a question, booking a call or requesting a review does not start a subscription or authorize a charge.</p>
+    <p>We confirm scope and pricing in writing. Work outside the plan and on-site dispatch require your written approval. The <a href="/services/#terms">managed service terms summary</a> explains the initial term, exit options and ownership commitments.</p>
+    <p>Your signed agreement and its exhibits govern service scope, billing, response targets, credits, renewals, cancellation and data handling. If a website description differs from your agreement, the signed agreement controls. Website updates do not amend it.</p>
+  </div>
+  <div slot="acceptable-use">
+    <p>Use the site lawfully. Do not impersonate others, send spam or harmful files, interfere with availability, bypass security controls or try to access information without permission.</p>
+    <p>To report a suspected site issue, contact <a href={`mailto:${site.inquiryEmail}?subject=Website%20security`}>{site.inquiryEmail}</a> with a brief description. Avoid including personal data or secret values.</p>
+  </div>
+  <div slot="ownership">
+    <p>Signal Ridge IT and its licensors retain their rights in the site’s text, design, photographs and branding. Third-party names and trademarks belong to their respective owners.</p>
+    <p>You may share links and save or print information to evaluate our services. Please obtain permission before reusing protected material beyond what the law or its license allows.</p>
+    <p>You retain your rights in materials you provide. Using the website or requesting a review does not transfer ownership of your data, domains, cloud accounts or licenses to Signal Ridge IT.</p>
+  </div>
+  <div slot="limitations">
+    <p>Website content is general information. Check recommendations against your systems, backups and business needs before making changes. Obtain qualified advice for legal, insurance or regulatory decisions.</p>
+    <p>We work to keep information accurate and the site available, but pages may contain errors or be temporarily unavailable. External websites and tools have their own terms and privacy practices.</p>
+    <p>Nothing here limits rights or remedies that applicable law protects or reduces commitments in a signed client agreement.</p>
+  </div>
+  <div slot="updates">
+    <p>We will publish changes on this page and revise the date above. Changes apply prospectively, subject to any notice or consent required by law.</p>
+  </div>
+</Legal>

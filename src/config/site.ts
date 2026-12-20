@@ -14,6 +14,7 @@ export const site = {
 
   phone: '[PHONE NUMBER]',
   inquiryEmail: 'hello@signalridgeit.com',
+  formsEnabled: Boolean(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && import.meta.env.PUBLIC_INQUIRIES_ENABLED === 'true'),
   supportPortal: '',
   checkBookingUrl: '', // 15-minute IT Check introduction
   phoneHref: '', // e.g. 'tel:+13015550100' once supplied

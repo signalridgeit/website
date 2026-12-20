@@ -1,9 +1,60 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Legal from '../layouts/Legal.astro';
+import { site } from '../config/site';
+const topics = [
+  ['scope', 'When this policy applies'],
+  ['collect', 'What we collect and why'],
+  ['technology', 'Cookies and site security'],
+  ['sharing', 'Who receives information'],
+  ['assessments', 'Free IT Checks and AI'],
+  ['retention', 'Storage and safeguards'],
+  ['requests', 'Your choices and requests'],
+  ['updates', 'Policy changes'],
+] as const;
 ---
-<PageStub
-  title="Privacy Policy"
-  eyebrow="Legal"
-  heading="Privacy Policy"
-  intro="How we collect, use and protect information on this website."
-/>
+<Legal title="Privacy Policy" updated="2026-12-19" topics={topics}
+  description="How Signal Ridge IT handles information when you visit our website, contact an engineer or request a Free IT Check.">
+  <div slot="scope">
+    <p>Signal Ridge IT operates this website from Southern Maryland. This policy covers website visitors, prospective clients and people who contact us on behalf of an organization.</p>
+    <p>When we manage IT systems for a client, our signed service agreement and data-handling terms govern that work. If your employer is a client and you have a question about your work account, contact your organization’s administrator.</p>
+  </div>
+  <div slot="collect">
+    <ul>
+      <li><strong>Website visits.</strong> Our hosting provider, Cloudflare, processes technical details such as your IP address, browser information, requested page and request time to deliver the site, troubleshoot errors and detect abuse.</li>
+      <li><strong>Inquiries.</strong> We use your name, work email, organization, message and any other contact details you provide to answer your questions and arrange a conversation.</li>
+      <li><strong>IT planning.</strong> You may tell us your team size, device count, cloud platforms or IT concerns. We use those details to prepare for a review, assess service fit and put together a proposal if you request one.</li>
+    </ul>
+    <p>{site.formsEnabled
+      ? 'Required fields are marked with an asterisk. We use the submitted details to route your request to an engineer.'
+      : 'Online submission is currently disabled. The preview fields do not send us information. An email link opens your mail app, and we receive your message only if you send it.'}</p>
+    <p>Please keep passwords, recovery codes, private keys, client records and sensitive personal information out of inquiries.</p>
+  </div>
+  <div slot="technology">
+    <p>We host our fonts and images locally. We do not use advertising pixels or sell visitor information. Cloudflare may use security cookies to distinguish legitimate requests from automated traffic. Your browser settings let you manage cookies.</p>
+    {site.cfAnalyticsToken
+      ? <p>We use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to understand page traffic and performance without analytics cookies.</p>
+      : <p>Cloudflare Web Analytics is currently off on this site.</p>}
+    {site.formsEnabled && <p>Our forms use <a href="https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/">Cloudflare Turnstile</a> to screen automated submissions. Cloudflare processes your IP address, browser and connection signals, and the site you are visiting for that check.</p>}
+  </div>
+  <div slot="sharing">
+    <p>People handling your request may see the details you provide. Our email and communications providers process messages and contact details to deliver replies. {site.formsEnabled && 'Cloudflare and our delivery service process form entries to get your message to our inbox.'}</p>
+    <p>We may disclose relevant records when required by law or when necessary to investigate abuse or protect people and systems. We do not sell personal information, share it for targeted advertising or enroll you in automated marketing campaigns.</p>
+    <p>When you follow a link to another site, including a scheduling service, that provider’s privacy policy applies there. Read <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a> for more about its services.</p>
+  </div>
+  <div slot="assessments">
+    <p>The <a href="/free-it-check/">Free IT Check</a> is a supervised, read-only review. We look at relevant settings with your administrator or use temporary read-only access you revoke afterward. We use the findings to prepare your scorecard. We never ask you to email an administrator password.</p>
+    <p>An engineer reads new inquiries personally. For managed services, our <a href="/security/#ai">six AI commitments</a> explain human review, tool disclosure and the rule against training models on client data.</p>
+  </div>
+  <div slot="retention">
+    <p>We keep inquiry correspondence and assessment records for as long as needed to respond, complete the requested work, handle follow-up and meet applicable legal or recordkeeping obligations. Retention can vary with the type of record and whether you become a client.</p>
+    <p>We use HTTPS for this site and restrict access to information based on job responsibilities. Email can pass through multiple systems. Ask us to arrange a suitable way to share sensitive material before sending it.</p>
+  </div>
+  <div slot="requests">
+    <p>Depending on where you live and how we process your information, you may have rights to access, correct, delete or obtain a portable copy of your information, or to opt out of certain uses. You can also ask us to stop following up.</p>
+    <p>Email <a href={`mailto:${site.inquiryEmail}?subject=Privacy%20request`}>{site.inquiryEmail}</a> with the subject “Privacy request.” Tell us what you want us to do and which email address you used. We may need to verify your identity before acting. Some records may need to be retained by law.</p>
+    <p>If we decline a request, you can appeal by replying to our decision with “Privacy appeal” and explaining what you would like reconsidered. You may also contact your state attorney general.</p>
+  </div>
+  <div slot="updates">
+    <p>We will post revisions here and update the date above. We will provide additional notice or seek consent when required by law. See our <a href="/terms/">Terms of Use</a> for how the website and introductory review work.</p>
+  </div>
+</Legal>
