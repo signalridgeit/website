@@ -12,12 +12,12 @@ export const site = {
   description:
     'Security-first managed IT for small offices in Southern Maryland and the DC/MD/VA area. Fast remote help desk, Microsoft 365 and Google Workspace, managed security and tested backups, for one flat per-user price.',
 
-  phone: '[PHONE NUMBER]',
+  phone: '240-622-5562',
   inquiryEmail: 'hello@signalridgeit.com',
   formsEnabled: Boolean(import.meta.env.PUBLIC_TURNSTILE_SITE_KEY && import.meta.env.PUBLIC_INQUIRIES_ENABLED === 'true'),
   supportPortal: '',
   checkBookingUrl: '', // 15-minute IT Check introduction
-  phoneHref: '', // e.g. 'tel:+13015550100' once supplied
+  get phoneHref() { return 'tel:+1' + this.phone.replace(/\D/g, ''); },
   supportEmail: 'support@signalridgeit.com', // [CONFIRM mailbox is live]
   salesEmail: 'sales@signalridgeit.com', // [CONFIRM mailbox is live]
   supportHours: '8:00 AM – 6:00 PM ET, Monday–Friday',

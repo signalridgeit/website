@@ -19,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImageUrl = new URL(ogImage, site.url).href;
 
 // LocalBusiness / ProfessionalService structured data.
-// Telephone, address and geo are added once the owner supplies them.
+// Address and coordinates are pending.
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -32,6 +32,7 @@ const schema = {
   description: site.description,
   slogan: site.tagline,
   email: site.inquiryEmail,
+  telephone: site.phoneHref.slice(4),
   founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title },
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'Southern Maryland' },
