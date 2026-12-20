@@ -1,9 +1,71 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+import hero from '../assets/photos/steady-helpdesk-headset.jpg';
+import { site } from '../config/site';
 ---
-<PageStub
-  title="Contact"
-  eyebrow="Contact"
-  heading="Talk to an engineer."
-  intro="A short form and a booking link so you can reach us your way."
-/>
+<Base title="Contact an Engineer" description="Ask about managed IT plans, remote support or a Free IT Check. A senior engineer will respond within one business day.">
+  <PageHero eyebrow="Contact Signal Ridge IT" title="Talk to an Engineer, Not a Sales Script."
+    lede="Ask about our plans, find out whether remote-first support fits your office, or request a Free IT Check. A senior engineer will reply directly within one business day."
+    image={hero} imageAlt="A support specialist wearing a headset at her computer" focus="right">
+    <a class="btn btn--cta" href="#message">Send a message ↓</a>
+    <a class="btn btn--ghost-dark" href="#support">Existing clients</a>
+  </PageHero>
+  <section class="section--dark" id="support" aria-label="Support hours">
+    <div class="container hours">
+      <div><h2>Support and inquiries</h2><p>{site.supportHours}</p></div>
+      <div><h2>24/7 remote emergency response</h2><p>Active managed clients can call their dedicated support line or use the portal for office-wide outages and security incidents.</p></div>
+    </div>
+  </section>
+  <section class="section section--mist" id="message">
+    <div class="container contact">
+      <div>
+        <p class="eyebrow">Direct channels</p>
+        <h2>Reach us directly</h2>
+        <p><a class="email" href={`mailto:${site.inquiryEmail}`}>{site.inquiryEmail}</a></p>
+        <p>Phone {site.phoneHref ? <a href={site.phoneHref}>{site.phone}</a> : <span class="ph">{site.phone}</span>}</p>
+        <h3>Already a client?</h3>
+        <p>Call your priority support number for immediate help or use your client portal.</p>
+        {site.supportPortal ? <a href={site.supportPortal}>Submit a support ticket →</a> : <span class="ph">[Support ticket link pending]</span>}
+        <h3>Where we work</h3>
+        <p>Based in Southern Maryland, we serve DC, Maryland, Virginia and remote-first businesses across the East Coast. Farther afield? Ask us about coverage.</p>
+        <p>We resolve routine issues remotely. We also arrange scheduled hardware projects, emergency visits in the DMV and vetted local partners outside the region. Every dispatch requires written approval.</p>
+        <a href="/services/#pricing" class="text-link">See on-site rates →</a>
+      </div>
+      <div>
+        <h2>Send Us a Message</h2>
+        <p>Tell us about your setup and what you’d like to solve.</p>
+        <InquiryForm />
+      </div>
+    </div>
+  </section>
+  <section class="section container">
+    <p class="eyebrow">After you reach out</p>
+    <h2>What happens next?</h2>
+    <ol class="steps">
+      <li class="step"><span class="step__n">01</span><h3>An engineer reads it</h3><p>We review new inquiries personally, without automated triage.</p></li>
+      <li class="step"><span class="step__n">02</span><h3>You get a straight answer</h3><p>We answer quick questions by email. If a conversation would help, we send a link for a 15-minute call.</p></li>
+      <li class="step"><span class="step__n">03</span><h3>You decide</h3><p>There’s no obligation. If you need daily on-site dispatch or another service outside our scope, we’ll tell you upfront.</p></li>
+    </ol>
+  </section>
+  <CtaBand eyebrow="Free IT Check" title="Not sure what to ask yet?" lede="We’ll review your security, backups and cloud settings. The plain-English report is yours to keep whether you work with us or not.">
+    <a class="btn btn--cta" href="/free-it-check/">Request Your Free IT Check →</a>
+  </CtaBand>
+</Base>
+<style>
+  section[id] { scroll-margin-top:5rem; }
+  .contact,.hours { display:grid; gap:clamp(2rem,5vw,4rem); }
+  .contact > div { min-width:0; }
+  .hours { padding-block:2.25rem; }
+  .hours h2 { color:var(--sr-signal-teal); font-size:1.35rem; }
+  .hours p { margin:0; }
+  .contact h3 { margin-top:2rem; }
+  .email { overflow-wrap:anywhere; font-weight:600; }
+  .steps { grid-template-columns:1fr; }
+  @media(min-width:850px) {
+    .contact,.hours { grid-template-columns:2fr 3fr; }
+    .steps { grid-template-columns:repeat(3,1fr); }
+  }
+</style>

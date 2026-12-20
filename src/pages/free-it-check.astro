@@ -1,9 +1,103 @@
 ---
-import PageStub from '../components/PageStub.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import hero from '../assets/photos/secure-engineer-client.jpg';
+import review from '../assets/photos/services-smart-engineer.jpg';
+import team from '../assets/photos/services-hero-team.jpg';
+import { site } from '../config/site';
+const areas = [
+  ['Microsoft 365 and Google Workspace', 'We check multi-factor authentication, administrator accounts, mail-flow rules and external sharing permissions.'],
+  ['Backup and recovery', 'We review what your backups cover, when you last tested a restore and where a single failure could prevent recovery.'],
+  ['Devices and threat protection', 'We review patching, encryption and monitoring on laptops and workstations, including whether managed detection and response (MDR) extends beyond basic antivirus.'],
+  ['Ownership and licensing', 'We check who controls your domains, cloud tenants and software licenses. We flag barriers to switching providers and potential subscription waste.'],
+  ['AI and data handling', 'We look for ways company data could reach unapproved AI tools and suggest practical rules your staff can follow.'],
+];
+const questions = [
+  ['Is this actually free?', 'Yes. You keep the scorecard and can make every improvement yourself. If you want ongoing support, we can provide a flat-rate proposal. There’s no obligation.'],
+  ['Will this slow down my team or require installation?', 'The review runs remotely while your team keeps working. We read settings without changing them and leave no software or tracking agents behind.'],
+  ['Do I need to give you admin passwords?', 'No. Never email passwords. Your administrator can share their screen, or you can give us temporary, auditable read-only access and revoke it as soon as the review ends.'],
+];
 ---
-<PageStub
-  title="Free IT Check"
-  eyebrow="Free IT Check"
-  heading="See where you stand, at no cost."
-  intro="A no-obligation review of your security, backups and Microsoft 365 setup, in plain English."
-/>
+<Base title="Free IT Check for Small Businesses" description="Request a remote, read-only review of your cloud settings, backups, devices, licensing and AI use. Keep your prioritized scorecard at no cost.">
+  <PageHero eyebrow="Free IT Check" title="Know Where Your IT Actually Stands—Without the Sales Pitch."
+    lede="Get a remote, read-only review of your security, backups and cloud setup. Your plain-English scorecard shows what’s working, where you’re exposed and what to fix first."
+    image={hero} imageAlt="Two colleagues reviewing a laptop together" focus="right">
+    <a class="btn btn--cta" href={site.checkBookingUrl || '#book'}>{site.checkBookingUrl ? 'Schedule' : 'Request'} Your Free IT Check →</a>
+  </PageHero>
+  <div class="section--dark">
+    <ul class="container trust">{['Fully remote','Read-only review','No changes to your systems','You keep the report'].map(t => <li>{t}</li>)}</ul>
+  </div>
+  <section class="section container split">
+    <div class="split__media">
+      <p class="eyebrow">What we review</p>
+      <h2>Five areas that affect your workday</h2>
+      <Photo image={review} alt="A woman working at a laptop beside a monitor" label="Review" ratio="4x3" />
+    </div>
+    <dl>{areas.map(([title,body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}</dl>
+  </section>
+  <section class="section section--mist">
+    <div class="container">
+      <p class="eyebrow">How it works</p>
+      <h2>From a short call to a clear plan</h2>
+      <ol class="steps">
+        <li class="step"><span class="step__n">01</span><h3>15-minute intro call</h3><p>Tell us how your team works, which cloud tools and business apps you use, and what’s slowing you down.</p></li>
+        <li class="step"><span class="step__n">02</span><h3>Supervised remote review</h3><p>You or your administrator supervise as we read key settings. We make no changes and leave no permanent software behind.</p></li>
+        <li class="step"><span class="step__n">03</span><h3>30-minute walkthrough</h3><p>We go through your report together, separating immediate risks, quick fixes you can handle in-house and longer-term improvements.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="section container split split--reverse">
+    <div class="split__media"><Photo image={team} alt="A team discussing work around a laptop" label="Office team" ratio="3x2" /></div>
+    <div>
+      <p class="eyebrow">Who it’s for</p>
+      <h2>Considering a change in IT support?</h2>
+      <p>We work with small and midsize teams in the DMV and across the East Coast, including fully remote organizations.</p>
+      <ul class="checks">
+        <li>You want a clearer picture of what your current provider manages.</li>
+        <li>Your team has outgrown handling IT internally.</li>
+        <li>You want to understand your risks before choosing a fixed-price plan.</li>
+      </ul>
+      <a href="#book" class="text-link">Request your review ↓</a>
+    </div>
+  </section>
+  <section class="section section--dark" id="book">
+    <div class="container booking">
+      <div>
+        <p class="eyebrow">Get started</p>
+        <h2>Book Your Free IT Check</h2>
+        <p>Request a 15-minute intro call. We’ll follow up within one business day.</p>
+        {site.checkBookingUrl && <a class="btn btn--cta" href={site.checkBookingUrl}>Pick a time →</a>}
+        <p>Questions? <a href={`mailto:${site.inquiryEmail}`}>{site.inquiryEmail}</a></p>
+      </div>
+      <InquiryForm check />
+    </div>
+  </section>
+  <section class="section container questions">
+    <h2>Before you book</h2>
+    {questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+  </section>
+</Base>
+<style>
+  .trust { list-style:none; display:flex; gap:.8rem 2rem; flex-wrap:wrap; justify-content:space-between; padding-block:1.5rem; margin-block:0; }
+  .trust li { border-left:3px solid var(--sr-signal-teal); padding-left:.75rem; color:white; font-weight:600; font-size:.95rem; }
+  dl,dd { margin:0; }
+  dl div,details { border-bottom:1px solid var(--sr-border-light); }
+  dl div { padding-block:1rem; }
+  dt,summary { font:600 1.25rem/1.35 var(--sr-font-heading); }
+  dd,.questions p { color:var(--sr-muted-on-light); margin-top:.5rem; }
+  .steps { grid-template-columns:1fr; }
+  .step { background:white; }
+  .booking { display:grid; gap:2rem; align-items:start; }
+  .booking > div { overflow-wrap:anywhere; }
+  .booking .btn { margin-bottom:1rem; }
+  #book { scroll-margin-top:5rem; }
+  .questions { max-width:850px; }
+  summary { cursor:pointer; padding-block:1.5rem; }
+  summary:hover { color:var(--sr-deep-teal); }
+  @media(min-width:850px) {
+    .booking { grid-template-columns:minmax(0,2fr) minmax(0,3fr); }
+    .steps { grid-template-columns:repeat(3,1fr); }
+  }
+</style>

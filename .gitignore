@@ -3,6 +3,8 @@ dist/
 .astro/
 .env
 .env.*
+.dev.vars*
+.wrangler/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json

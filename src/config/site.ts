@@ -13,6 +13,9 @@ export const site = {
     'Security-first managed IT for small offices in Southern Maryland and the DC/MD/VA area. Fast remote help desk, Microsoft 365 and Google Workspace, managed security and tested backups, for one flat per-user price.',
 
   phone: '[PHONE NUMBER]',
+  inquiryEmail: 'hello@signalridgeit.com',
+  supportPortal: '',
+  checkBookingUrl: '', // 15-minute IT Check introduction
   phoneHref: '', // e.g. 'tel:+13015550100' once supplied
   supportEmail: 'support@signalridgeit.com', // [CONFIRM mailbox is live]
   salesEmail: 'sales@signalridgeit.com', // [CONFIRM mailbox is live]

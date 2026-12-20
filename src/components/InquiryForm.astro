@@ -1,0 +1,53 @@
+---
+import { site } from '../config/site';
+import { sizes, platforms, clouds } from '../config/inquiries.js';
+interface Props { check?: boolean }
+const { check = false } = Astro.props;
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+const enabled = Boolean(key && import.meta.env.PUBLIC_INQUIRIES_ENABLED === 'true');
+const kind = check ? 'check' : 'contact';
+const subject = check ? 'Free IT Check request' : 'Managed IT inquiry';
+---
+<form method="post" action="/api/inquiry" aria-label={subject}>
+  {!enabled && <p class="notice">Online submissions are pending setup.
+    <a href={`mailto:${site.inquiryEmail}?subject=${encodeURIComponent(subject)}`}>{check ? 'Request your Free IT Check' : 'Send your message'} by email →</a>
+  </p>}
+  <p>Required fields are marked *. Please leave out passwords, recovery codes and sensitive client information.</p>
+  <input type="hidden" name="kind" value={kind} />
+  <fieldset disabled={!enabled}>
+    <legend class="visually-hidden">{subject}</legend>
+    <div class="fields">
+      <label>Full name *<input name="name" autocomplete="name" required maxlength="100" /></label>
+      <label>Work email *<input name="email" type="email" autocomplete="email" required maxlength="254" /></label>
+      <label>Company name *<input name="company" autocomplete="organization" required maxlength="150" /></label>
+      {check ? <label>Number of users / devices *<input name="scale" placeholder="e.g. 18 users, 24 devices" required maxlength="80" /></label>
+        : <label>Approximate team size<select name="size"><option value="">Select a range</option>{sizes.map(s => <option>{s}</option>)}</select></label>}
+    </div>
+    {check ? <label>Cloud environment<select name="cloud"><option value="">Select an environment</option>{clouds.map(s => <option>{s}</option>)}</select></label>
+      : <fieldset><legend>Primary platforms</legend><div class="choices">{platforms.map(s => <label><input type="checkbox" name="platform" value={s} />{s}</label>)}</div></fieldset>}
+    <label>{check ? 'Biggest IT concern right now (optional)' : 'How can we help?'}<textarea name="message" maxlength="3000" rows="4"></textarea></label>
+    {enabled && <div class="cf-turnstile" data-sitekey={key} data-action={kind} data-size="flexible"></div>}
+    <button class="btn btn--primary" type="submit">{check ? 'Request My Free IT Check' : 'Send Message'} <span aria-hidden="true">→</span></button>
+  </fieldset>
+  <small>We keep your information confidential. We won’t sell your data, send spam or add you to automated marketing campaigns.</small>
+</form>
+{enabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<style>
+  form { min-width:0; background:white; border-radius:var(--sr-radius-lg); box-shadow:var(--sr-shadow); padding:clamp(1rem,3vw,2.25rem); color:var(--sr-ridge-night); }
+  form p, small { font-size:.9rem; line-height:1.55; color:var(--sr-muted-on-light); }
+  form .notice a { color:var(--sr-deep-teal); }
+  .notice { padding:1rem; border-left:4px solid var(--sr-beacon-amber); background:var(--sr-mist); color:var(--sr-ridge-night); }
+  .notice a,small { display:block; }
+  .notice a { font-weight:600; }
+  fieldset { padding:0; border:0; margin:0; min-width:0; }
+  .fields { display:grid; column-gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); }
+  label,legend { display:block; font-weight:600; font-size:.95rem; }
+  input:not([type=checkbox]),select,textarea { display:block; width:100%; padding:.75rem; margin:.35rem 0 1.15rem; font:400 1rem var(--sr-font-body); color:inherit; border:1px solid var(--sr-muted-on-light); border-radius:var(--sr-radius-sm); background:white; }
+  textarea { resize:vertical; }
+  .choices { display:flex; flex-wrap:wrap; gap:0 1rem; margin-bottom:1rem; }
+  .choices label { display:flex; align-items:center; min-height:44px; gap:.5rem; font-weight:400; }
+  input[type=checkbox] { width:1.2rem; height:1.2rem; accent-color:var(--sr-deep-teal); margin:0; }
+  button { cursor:pointer; margin:.5rem 0 1rem; }
+  button:disabled { background:var(--sr-muted-on-light); cursor:not-allowed; transform:none; }
+  :is(input,textarea,select,button):focus-visible { outline-color:var(--sr-deep-teal); }
+</style>
