@@ -62,8 +62,8 @@ const steps = [
 ];
 
 const audiences = [
-  { title: 'Law, accounting and architecture firms', text: 'Professional offices where confidentiality matters and downtime costs billable hours.', photo: 'Small professional office team meeting around a table with laptops', image: officeImg },
-  { title: 'Nonprofits, associations and religious institutions', text: 'Lean teams on careful budgets. We use Microsoft and Google nonprofit programs to lower your costs.', photo: 'A team meeting around a conference table with laptops', image: nonprofitImg },
+  { title: 'Law, accounting and architecture firms', text: 'Professional offices where confidentiality matters and downtime costs billable hours.', photo: 'Small professional office team meeting around a table with laptops', image: officeImg, link: '/law-firms/', label: 'IT for law firms' },
+  { title: 'Nonprofits, associations and religious institutions', text: 'Lean teams on careful budgets. We review nonprofit licensing options and overlapping subscriptions.', photo: 'A team meeting around a conference table with laptops', image: nonprofitImg, link: '/nonprofits/', label: 'IT for nonprofits' },
   { title: 'New and growing businesses', text: 'Opening in 2027, or outgrowing "the person who knows computers"? Start secure from day one.', photo: 'Two coworkers celebrating a win together at an office desk', image: growingImg },
   { title: 'Real estate, schools and service firms', text: 'Property managers, small schools and service businesses that need IT to just work.', photo: 'A remote employee joining a video call from a laptop', image: hybridImg },
 ];
@@ -241,6 +241,7 @@ const audiences = [
             <Photo image={a.image} alt={a.photo} label={a.photo} ratio="4x3" sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw" />
             <h3>{a.title}</h3>
             <p>{a.text}</p>
+            {a.link && <a class="text-link" href={a.link}>{a.label} →</a>}
           </li>
         ))}
       </ul>
@@ -304,6 +305,7 @@ const audiences = [
   @media (min-width: 640px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1024px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
   .tile h3 { margin: 1.1rem 0 0.4rem; font-size: 1.1875rem; }
+  .tile .text-link { margin-top:.8rem; }
   .tile p { color: var(--sr-muted-on-light); font-size: 0.9688rem; margin: 0; }
 
   /* Founder */

@@ -1,0 +1,150 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../config/site';
+import { coverage, plan } from '../config/offer';
+import office from '../assets/photos/who-professional-office.jpg';
+import meeting from '../assets/photos/who-nonprofit-team.jpg';
+import screen from '../assets/photos/services-smart-engineer.jpg';
+import team from '../assets/photos/services-hero-team.jpg';
+import consult from '../assets/photos/hero-consultant-client.jpg';
+import laptop from '../assets/photos/services-start-setup.jpg';
+
+export function getStaticPaths() {
+  return ['law-firms', 'nonprofits'].map(industry => ({ params: { industry } }));
+}
+
+const law = Astro.params.industry === 'law-firms';
+const audience = law ? 'Law Firms' : 'Nonprofits';
+const check = '/free-it-check/#book';
+const content = law ? {
+  headline: 'Quiet, Security-First IT Built for the Way Law Firms Actually Work',
+  intro: 'Protect privileged client data and keep attorneys and paralegals working through filing deadlines. Every plan includes managed security and remote-first support.',
+  hero: office, alt: 'Colleagues reviewing work around a conference table',
+  context: 'When a filing deadline is hours away',
+  scenario: 'A locked account can stall a filing. A convincing email can redirect a wire transfer. We help your firm keep access dependable while protecting financial records, deal documents and litigation strategy.',
+  risks: [
+    'Slow workstations, email sync problems and inaccessible case files cost billable time.',
+    'Weak sign-ins and open sharing links can expose confidential documents.',
+    'Phishing messages can impersonate partners or change instructions for trust accounts and real estate closings.',
+    'Consumer AI tools can expose privileged details pasted into a prompt.',
+  ],
+  image: screen, imageAlt: 'A professional working with a laptop and a second screen',
+  controls: [
+    ['Protect workstations and accounts', 'We include 24/7 managed detection and response (MDR), endpoint protection, multi-factor authentication and restricted administrator access.'],
+    ['Secure email and client files', 'We configure Microsoft 365 or Google Workspace access policies, phishing defenses, audit logs and sharing permissions. We review who can open files outside the firm.'],
+    ['Verify recovery', 'We identify where case files, billing records and correspondence live and confirm what your backups cover. We test sample restores monthly and full restores quarterly, with results and recovery times in your report.'],
+    ['Set boundaries for AI', 'We help staff identify information that must stay out of prompts and consider client-specific restrictions in engagement letters. Our own AI policy requires human review and excludes model training on client data.'],
+    ['Restore access quickly', 'Our remote help desk handles account lockouts, PDF and document tool crashes, email sync, permissions and VPN issues. We arrange hands-on work for computer rollouts and network equipment.'],
+    ['Prepare for renewals', 'At quarterly reviews we discuss hardware needs and document security controls. We help you answer insurer and corporate client questionnaires using records of the protections in place.'],
+  ],
+  work: 'From the office to the courthouse',
+  workImage: consult, workAlt: 'Two professionals discussing work at a laptop',
+  examples: [
+    'Give attorneys secure access to firm systems from the office, home or courthouse.',
+    'Set up new associates and paralegals with the right permissions and promptly revoke access when someone leaves.',
+    'Coordinate fixes directly with your practice management, document management and billing software vendors.',
+  ],
+  questions: [
+    ['Do you support firms outside the DMV?', coverage.region + ' Remote clients get the same response targets, security controls and review schedule. ' + coverage.travel],
+    ['How do you set up a new attorney’s workstation?', 'We handle enrollment, security settings and permissions remotely where possible. If installation requires a visit, we agree on scope and cost in writing before dispatch.'],
+    ['We already have an IT provider. Where should we start?', 'Start with a Free IT Check. We review access controls, email security and backup coverage with your administrator. You can take the findings back to your current provider.'],
+  ],
+  closing: 'Know where your firm’s security and systems stand',
+  invitation: 'Get a read-only review of cloud security, access and backup health. We’ll walk you through a plain-English scorecard with the most important fixes first.',
+} : {
+  headline: 'Dependable, Secure IT That Respects Your Mission and Your Budget',
+  intro: 'Protect donor trust and support staff and volunteers wherever they work. Give your team time back for programs, fundraising and community events.',
+  hero: meeting, alt: 'A team discussing plans around a meeting table',
+  context: 'When a grant deadline and a tech problem collide',
+  scenario: 'When the operations manager doubles as the help desk, a missing file or failed sign-in can interrupt an entire program. We take on daily support and help you plan costs before your next budget cycle.',
+  risks: [
+    'Unpatched laptops, personal devices and phishing emails can expose donor and constituent records.',
+    'Former volunteers, interns and board members may retain access after their roles end.',
+    'Overlapping subscriptions and unused licenses can consume program funds.',
+    'Access problems can disrupt grant submissions, annual appeals and community events.',
+  ],
+  image: team, imageAlt: 'Coworkers sharing a laptop during a discussion',
+  controls: [
+    ['Protect donor and program data', 'Every managed plan includes 24/7 managed detection and response (MDR), endpoint protection, multi-factor authentication and restricted administrative access.'],
+    ['Make licenses count', 'We review Microsoft 365 and Google Workspace nonprofit options with you, check eligibility requirements and flag duplicate subscriptions. We limit access to donor lists and grant records by role.'],
+    ['Manage changing teams', 'We set up accounts, devices and permissions for new staff and volunteers. When someone leaves a committee or rotates off the board, we revoke and document their access.'],
+    ['Test recovery', 'We check backup coverage for grant documentation, finances and donor records. Monthly sample restores and quarterly full restore tests show what can be recovered and how long it takes.'],
+    ['Support staff wherever they work', 'We resolve routine issues remotely at headquarters, at home and in the community. For physical work like installing new equipment, we arrange a visit with your written approval.'],
+    ['Use AI responsibly', 'We help teams draft communications and summarize notes without putting private donor or beneficiary details into prompts. Our own AI commitments cover data handling and human review.'],
+  ],
+  work: 'A clearer picture for your board',
+  workImage: laptop, workAlt: 'Two colleagues looking at a laptop together',
+  examples: [
+    'Plan monthly support costs and equipment replacements alongside your program budget.',
+    'Use quarterly reviews to discuss security, grant requirements and upcoming technology costs.',
+    'Share records of access controls, backup tests and monitoring with boards, insurers and funders.',
+  ],
+  questions: [
+    ['Is our small hybrid team a fit?', 'We support hybrid and remote teams. Signal Ridge Complete has a ' + plan.minimumUsers + '-user minimum. If you have fewer people, we can discuss whether our smaller options fit.'],
+    ['Do you support Google Workspace as well as Microsoft 365?', 'Yes. We support both platforms from day one, including nonprofit configurations. We’ll check which features your licenses include and identify any gaps.'],
+    ['Can you check what we’re protecting and paying for?', 'Yes. The Free IT Check covers security, backups, licensing and operational risks. You get a prioritized report to review with your team and board, with no obligation to sign up.'],
+  ],
+  closing: 'Keep your focus on the mission. We’ll handle the tech.',
+  invitation: 'Request a Free IT Check to identify security gaps, check backups and find practical ways to simplify your IT within your budget.',
+};
+---
+<Base title={`Managed IT for ${audience} in Maryland and the DMV`} description={content.intro}>
+  <PageHero eyebrow={`IT for ${audience}`} title={content.headline} lede={content.intro} image={content.hero} imageAlt={content.alt}>
+    <a class="btn btn--cta" href={site.checkBookingUrl || check}>{site.checkBookingUrl ? 'Schedule' : 'Request'} a Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href={law ? '/security/' : '/services/#pricing'}>{law ? 'View Our Security Standards' : 'See How Our Pricing Works'}</a>
+  </PageHero>
+  <section class="section container split">
+    <div>
+      <p class="eyebrow">Everyday risks</p>
+      <h2>{content.context}</h2>
+      <p class="lede">{content.scenario}</p>
+      <ul>{content.risks.map(risk => <li>{risk}</li>)}</ul>
+    </div>
+    <Photo image={content.image} alt={content.imageAlt} label={content.imageAlt} ratio="4x3" />
+  </section>
+  <section class="section section--mist">
+    <div class="container">
+      <p class="eyebrow">Managed IT for {audience}</p>
+      <h2>{law ? 'How we support your practice' : 'How we support your organization'}</h2>
+      <div class="services">
+        {content.controls.map(([title, body]) => <article><h3>{title}</h3><p>{body}</p></article>)}
+      </div>
+      <a class="text-link" href="/security/#ai">Read our six AI commitments →</a>
+    </div>
+  </section>
+  <section class="section section--dark">
+    <div class="container split">
+      <Photo image={content.workImage} alt={content.workAlt} label={content.workAlt} ratio="4x3" />
+      <div>
+        <p class="eyebrow">How we work</p>
+        <h2>{content.work}</h2>
+        <ul class="checks checks--dark">{content.examples.map(example => <li>{example}</li>)}</ul>
+        <a class="text-link" href="/services/#pricing">See plan details and on-site rates →</a>
+      </div>
+    </div>
+  </section>
+  <section class="container section questions">
+    <p class="eyebrow">Southern Maryland · DMV · East Coast</p>
+    <h2>Questions from {law ? 'law firms' : 'nonprofits'}</h2>
+    {content.questions.map(([q,a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    <a class="text-link" href="/faq/">More questions and answers →</a>
+  </section>
+  <CtaBand eyebrow="Free IT Check" title={content.closing} lede={content.invitation}>
+    <a class="btn btn--cta" href={check}>Request Your Free IT Check →</a>
+    <a class="btn btn--ghost-dark" href="/free-it-check/">What we review</a>
+  </CtaBand>
+</Base>
+<style>
+  li + li { margin-top:.7rem; }
+  .services { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:1.5rem; margin:2rem 0; }
+  article { background:white; border-top:3px solid var(--sr-deep-teal); padding:1.6rem; border-radius:0 0 var(--sr-radius-md) var(--sr-radius-md); }
+  article p { margin:0; color:var(--sr-muted-on-light); }
+  .questions { max-width:880px; }
+  details { border-bottom:1px solid var(--sr-border-light); }
+  summary { font:600 1.2rem/1.4 var(--sr-font-heading); cursor:pointer; padding-block:1.25rem; }
+  summary:hover, details[open] summary { color:var(--sr-deep-teal); }
+  .questions a { margin-top:2rem; }
+</style>
