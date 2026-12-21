@@ -32,8 +32,6 @@ export const site = {
     title: 'Founder',
   },
 
-  // Cloudflare Web Analytics beacon token. Leave empty until the site is live.
-  cfAnalyticsToken: '',
 } as const;
 
 export const nav = [

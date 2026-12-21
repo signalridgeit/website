@@ -12,7 +12,7 @@ const topics = [
   ['updates', 'Policy changes'],
 ] as const;
 ---
-<Legal title="Privacy Policy" updated="2026-12-19" topics={topics}
+<Legal title="Privacy Policy" updated="2026-12-21" topics={topics}
   description="How Signal Ridge IT handles information when you visit our website, contact an engineer or request a Free IT Check.">
   <div slot="scope">
     <p>Signal Ridge IT operates this website from Southern Maryland. This policy covers website visitors, prospective clients and people who contact us on behalf of an organization.</p>
@@ -31,9 +31,7 @@ const topics = [
   </div>
   <div slot="technology">
     <p>We host our fonts and images locally. We do not use advertising pixels or sell visitor information. Cloudflare may use security cookies to distinguish legitimate requests from automated traffic. Your browser settings let you manage cookies.</p>
-    {site.cfAnalyticsToken
-      ? <p>We use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to understand page traffic and performance without analytics cookies.</p>
-      : <p>Cloudflare Web Analytics is currently off on this site.</p>}
+    <p>We use <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to understand page traffic and performance without analytics cookies.</p>
     {site.formsEnabled && <p>Our forms use <a href="https://developers.cloudflare.com/turnstile/reference/turnstile-privacy-addendum/">Cloudflare Turnstile</a> to screen automated submissions. Cloudflare processes your IP address, browser and connection signals, and the site you are visiting for that check.</p>}
   </div>
   <div slot="sharing">

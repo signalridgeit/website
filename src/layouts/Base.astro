@@ -59,6 +59,7 @@ const schema = {
     <link rel="preload" href={space} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="preload" href={inter} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta charset="utf-8" />
+    {Astro.url.pathname === '/' && <meta name="google-site-verification" content="9YodTx0dWarnJn-lXIb4sHXIAuTCJHs0qsBgWpqNJQ8" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -91,13 +92,5 @@ const schema = {
       <slot />
     </main>
     <Footer />
-    {site.cfAnalyticsToken && (
-      <script
-        is:inline
-        defer
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon={JSON.stringify({ token: site.cfAnalyticsToken })}
-      ></script>
-    )}
   </body>
 </html>
