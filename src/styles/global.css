@@ -148,3 +148,15 @@ ul { padding-left: 1.2em; }
   .step__n { display: block; font-family: var(--sr-font-heading); font-weight: 700; font-size: 2.25rem; color: var(--sr-deep-teal); line-height: 1; margin-bottom: 1rem; }
   .step p { color: var(--sr-muted-on-light); margin: 0; }
 
+@font-face {
+  font-family: 'Inter Variable';
+  font-weight: 100 900;
+  font-display: optional;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Space Grotesk Variable';
+  font-weight: 300 700;
+  font-display: optional;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
