@@ -66,10 +66,16 @@ const year = new Date().getFullYear();
       <ul>
         <li><a href="/privacy/">Privacy Policy</a></li>
         <li><a href="/terms/">Terms</a></li>
+        <li hidden id="analytics-options"><button type="button" aria-controls="analytics-choice">Cookie settings</button></li>
       </ul>
     </div>
   </div>
 </footer>
+<aside id="analytics-choice" hidden aria-label="Optional analytics">
+  <p>May we use Google Analytics cookies to see how visitors use this site? <a href="/privacy/#technology">Privacy Policy</a></p>
+  <div><button type="button" data-choice="no">Decline</button><button type="button" data-choice="yes">Allow</button></div>
+</aside>
+<script is:inline defer src="/analytics.js"></script>
 
 <style>
   .areas { margin-top:1.75rem; }
@@ -90,5 +96,12 @@ const year = new Date().getFullYear();
     display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: 0.875rem;
   }
   .site-footer__base p { margin: 0; }
-  .site-footer__base ul { display: flex; gap: 1.5rem; }
+  .site-footer__base ul { display: flex; flex-wrap:wrap; gap: 1.5rem; }
+  #analytics-options button { color:white; background:none; border:none; padding:0; font:inherit; cursor:pointer; }
+  #analytics-choice { position:fixed; bottom:1rem; right:1rem; z-index:100; width:min(25rem,100% - 2rem); max-height:65vh; overflow:auto; padding:1rem; border-radius:1rem; background:white; color:var(--sr-ridge-night); border:1px solid #bacbd4; box-shadow:var(--sr-shadow); font-size:.95rem; }
+  #analytics-choice p { margin:0 0 .8rem; }
+  #analytics-choice a { color:var(--sr-deep-teal); text-decoration:underline; }
+  #analytics-choice div { display:flex; gap:.75rem; }
+  #analytics-choice button { flex:1; padding:.6rem; color:white; background:var(--sr-deep-teal); font:inherit; border:0; border-radius:.5rem; cursor:pointer; }
+  @media print { #analytics-choice, #analytics-options { display:none; } }
 </style>
