@@ -10,6 +10,7 @@ interface Props {
   title: string;            // page title (site name is appended)
   description?: string;
   ogImage?: string;         // absolute path under /public
+  ogType?: 'website' | 'article';
   noindex?: boolean;
   schema?: Record<string, unknown>[]; // extra JSON-LD blocks for this page
 }
@@ -69,7 +70,7 @@ const schema = {
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={Astro.props.ogType ?? 'website'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />

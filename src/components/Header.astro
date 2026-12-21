@@ -71,12 +71,13 @@ const isCurrent = (href: string) => path.startsWith(href);
     background: var(--sr-ridge-night); border-bottom: 1px solid var(--sr-slate-line);
     padding: 0.5rem var(--sr-gutter) 1.75rem;
   }
+  .nav-mobile nav { max-height:calc(100dvh - 76px); overflow-y:auto; }
   .nav-mobile ul { list-style: none; margin: 0 0 1.25rem; padding: 0; }
   .nav-mobile li a { display: block; padding: 0.85rem 0; font-size: 1.125rem; border-bottom: 1px solid var(--sr-slate-line); }
   .nav-mobile li a[aria-current='page'] { color: var(--sr-signal-teal); }
   .nav-mobile .btn { width: 100%; }
 
-  @media (min-width: 960px) {
+  @media (min-width: 1080px) {
     .nav-desktop { display: flex; }
     .nav-mobile { display: none; }
   }

@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import { checklists } from '../../config/checklists';
+export function getStaticPaths() {
+  return checklists.map(item => ({params:{guide:item.slug},props:{item}}));
+}
+interface Props { item: typeof checklists[number] }
+const { item } = Astro.props;
+---
+<Base title={item.title + ' checklist'} description={item.summary}>
+  <article class="container section">
+    <a class="back" href="/resources/">← Resources</a>
+    <p class="eyebrow">Signal Ridge IT · Checklist</p>
+    <h1>{item.title}</h1>
+    <p class="lede">{item.summary}</p>
+    <p class="note">Check items here, then print or save as PDF from your browser. Ticks aren’t sent to us or saved by the site.</p>
+    <p class="paper">Owner _____________________ &nbsp; Target date _____________________</p>
+    <form autocomplete="off">
+      {item.groups.map(([heading,tasks]) => (
+        <fieldset>
+          <legend>{heading}</legend>
+          {tasks.map(task => <label><input type="checkbox" />{task}</label>)}
+        </fieldset>
+      ))}
+      <div class="btn-row">
+        <button type="button" hidden class="btn btn--primary" data-print>Print or save as PDF</button>
+        <button type="reset" class="btn btn--ghost-light">Clear checks</button>
+      </div>
+    </form>
+  </article>
+</Base>
+<script is:inline src="/print-checklist.js" defer></script>
+<style>
+  article { max-width:54rem; }
+  .back { display:block; margin-bottom:2rem; }
+  h1 { font-size:clamp(2rem,5vw,3.5rem); }
+  .paper,button[hidden] { display:none; }
+  fieldset { border:0; min-width:0; padding:0; margin:2rem 0; }
+  legend { padding:0; margin-bottom:.7rem; font:700 1.45rem var(--sr-font-heading); }
+  label { display:flex; align-items:baseline; gap:.85rem; padding:.75rem 0; border-bottom:1px solid var(--sr-border-light); cursor:pointer; }
+  input { flex:none; width:1.2rem; height:1.2rem; margin:0; accent-color:var(--sr-deep-teal); }
+  button { cursor:pointer; }
+  @media print {
+    :global(body > header), :global(body > footer), :global(.skip-link), .back,.note,.btn-row { display:none!important; }
+    .paper { display:block; }
+    article { max-width:none; padding:0; font:10pt/1.25 Arial,sans-serif; }
+    h1 { font-size:20pt; }
+    .lede { font-size:11pt; }
+    fieldset { break-inside:avoid; margin:12pt 0; }
+    legend { font-size:12pt; margin-bottom:3pt; }
+    label { padding:4pt 0; }
+    input { width:10pt; height:10pt; }
+  }
+</style>

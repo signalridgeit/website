@@ -1,0 +1,27 @@
+---
+import Photo from './Photo.astro';
+import type { CollectionEntry } from 'astro:content';
+import { published } from '../config/blog';
+interface Props { items: CollectionEntry<'blog'>[] }
+const { items } = Astro.props;
+---
+<div class="cards">
+  {items.map(({id, data}) => (
+    <article class="card">
+      <Photo class="card__photo" ratio="3x2" image={data.cover} alt={data.alt} label={data.category} sizes="(min-width:1024px) 370px,100vw" />
+      <div class="card__body">
+        <span class="eyebrow">{data.category}</span>
+        <h3><a href={`/blog/${id}/`}>{data.title}</a></h3>
+        <p>{data.summary}</p>
+        <time datetime={data.date.toISOString()}>{published(data.date)}</time>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+  .card { position:relative; }
+  h3 a { color:var(--sr-ridge-night); text-decoration:none; }
+  h3 a::after { content:''; position:absolute; inset:0; }
+  .card:hover a,.card:focus-within a { color:var(--sr-deep-teal); text-decoration:underline; }
+  time { margin-top:auto; color:var(--sr-muted-on-light); font-size:.9rem; }
+</style>

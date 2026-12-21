@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { articles } from '../../config/blog';
+const posts = await articles();
+---
+<Base title="Small Business IT Blog for Maryland and the DMV" description="Practical advice on IT costs, office moves and managing technology for small offices in Southern Maryland, Washington DC and Northern Virginia.">
+  <section class="section section--dark">
+    <div class="container">
+      <a href="/resources/">← All resources</a>
+      <h1>Signal Ridge IT Blog</h1>
+      <p class="lede">Practical guidance for the people who make IT decisions in small offices across Southern Maryland and the DMV.</p>
+    </div>
+  </section>
+  <section class="container section">
+    <h2>Latest articles</h2>
+    <PostList items={posts} />
+  </section>
+</Base>
+<style>h1 { margin-top:1.5rem; } .lede { margin-bottom:0; }</style>

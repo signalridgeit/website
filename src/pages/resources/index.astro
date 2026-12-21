@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import PostList from '../../components/PostList.astro';
+import { checklists } from '../../config/checklists';
+import { articles } from '../../config/blog';
+import team from '../../assets/photos/who-nonprofit-team.jpg';
+const posts = await articles();
+---
+<Base title="IT Resources and Printable Checklists" description="Free checklists and practical IT articles for small offices in Southern Maryland and the DMV. Plan a provider switch, prepare for a new hire and compare costs.">
+  <PageHero eyebrow="Resources" title="IT planning for small offices" lede="Bring a checklist to your next handoff, prepare for a new hire or make sense of an IT quote. Everything here is free to use without signing up." image={team} imageAlt="Colleagues planning together around a conference table">
+    <a class="btn btn--cta" href="#checklists">Browse checklists ↓</a>
+    <a class="btn btn--ghost-dark" href="/blog/">Read the blog →</a>
+  </PageHero>
+  <section class="container section" id="checklists">
+    <p class="eyebrow">Use online or print</p>
+    <h2>Office checklists</h2>
+    <div class="tools">
+      {checklists.map(({slug,title,summary,groups}) => <article>
+        <span>{groups.reduce((total,group) => total + group[1].length, 0)} tasks · Printable</span>
+        <h3><a href={`/resources/${slug}/`}>{title} →</a></h3>
+        <p>{summary}</p>
+      </article>)}
+    </div>
+  </section>
+  <section class="section section--mist">
+    <div class="container">
+      <p class="eyebrow">From the blog</p>
+      <h2>Latest articles</h2>
+      <PostList items={posts.slice(0,3)} />
+      <a class="text-link more" href="/blog/">All articles →</a>
+    </div>
+  </section>
+  <section class="container section">
+    <h2>Looking for help in your area?</h2>
+    <div class="btn-row"><a href="/southern-maryland/">Southern Maryland</a><a href="/dmv/">Washington, DC and the DMV</a><a href="/faq/">Frequently asked questions</a></div>
+  </section>
+</Base>
+<style>
+  #checklists { scroll-margin-top:5rem; }
+  .tools { display:grid; gap:1.5rem; }
+  @media(min-width:750px) { .tools { grid-template-columns:1fr 1fr; } }
+  article { padding:clamp(1.3rem,3vw,2.3rem); border:1px solid var(--sr-border-light); border-top:4px solid var(--sr-deep-teal); border-radius:var(--sr-radius-md); }
+  article span,article p { color:var(--sr-muted-on-light); }
+  article span { font-size:.94rem; }
+  article p { margin:0; }
+  h3 { margin-top:1rem; }
+  .more { margin-top:2rem; }
+</style>
