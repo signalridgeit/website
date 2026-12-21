@@ -43,7 +43,7 @@ const principles = [
   <section id="founder" class="section" aria-labelledby="story">
     <div class="container story">
       <div class="portrait">
-        <Photo ratio="4x5" alt={site.founder.name} label="Founder headshot pending" />
+        <img src="/brand/A-mark-teal-for-dark-bg.svg" width="96" height="96" alt="" />
         <p><strong>{site.founder.name}</strong> · {site.founder.title}</p>
       </div>
       <div>
@@ -90,7 +90,7 @@ const principles = [
 
   <CtaBand eyebrow="Discovery call" title="Ready for IT that stays out of your way?"
     lede="Outgrowing ad-hoc support, switching providers or strengthening security? Talk with Imhotep about your current setup, what’s slowing your team down and whether Signal Ridge IT is the right fit.">
-    {site.bookingUrl ? <a class="btn btn--cta" href={site.bookingUrl}>Schedule a Discovery Call</a> : <span class="ph">[Schedule a Discovery Call — booking link pending]</span>}
+    <a class="btn btn--cta" href={site.bookingUrl || site.callRequest}>Request a Discovery Call</a>
     <a class="btn btn--ghost-dark" href="/services/#pricing">View plans and pricing</a>
   </CtaBand>
 </Base>
@@ -99,7 +99,7 @@ const principles = [
   section[id] { scroll-margin-top: 5rem; }
   .story, .principles { display:grid; gap:clamp(2rem,5vw,4rem); }
   .story { align-items:center; }
-  .portrait { width:min(100%, 23rem); margin-inline:auto; }
+  .portrait { width:min(100%, 23rem); margin-inline:auto; padding:2rem; background:var(--sr-ridge-night); color:white; border-radius:var(--sr-radius-lg); }
   .portrait p { margin:1rem 0 0; }
   .principles { row-gap:2.5rem; margin-top:3rem; }
   article { border-top:1px solid var(--sr-muted-on-dark); padding-top:1.5rem; display:flex; flex-direction:column; }

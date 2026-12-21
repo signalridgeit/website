@@ -18,7 +18,8 @@ export const site = {
   supportPortal: '',
   checkBookingUrl: '', // 15-minute IT Check introduction
   get phoneHref() { return 'tel:+1' + this.phone.replace(/\D/g, ''); },
-  supportEmail: 'support@signalridgeit.com', // [CONFIRM mailbox is live]
+  supportEmail: 'support@signalridgeit.com',
+  get callRequest() { return `mailto:${this.inquiryEmail}?subject=Discovery%20call%20request`; },
   salesEmail: 'sales@signalridgeit.com', // [CONFIRM mailbox is live]
   supportHours: '8:00 AM – 6:00 PM ET, Monday–Friday',
   emergencyCover: '24/7 for office-wide outages and security incidents',

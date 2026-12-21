@@ -142,7 +142,7 @@ const tests = [
 
   <CtaBand eyebrow="Talk with our founder" title="Ready for IT security you don’t have to chase down?"
     lede="Spend 20 minutes with Imhotep Yakub discussing where your setup stands and what to protect first. No sales pitch.">
-    {site.bookingUrl ? <a class="btn btn--cta" href={site.bookingUrl}>Schedule a Call</a> : <span class="ph">[Schedule a Call — booking link pending]</span>}
+    <a class="btn btn--cta" href={site.bookingUrl || site.callRequest}>Request a Call</a>
     <a class="btn btn--ghost-dark" href="/services/#pricing">View Our Plan &amp; Pricing</a>
   </CtaBand>
 </Base>

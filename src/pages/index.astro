@@ -255,7 +255,6 @@ const audiences = [
   <!-- FOUNDER -->
   <section class="section" aria-labelledby="founder-title">
     <div class="container founder">
-      <Photo alt={`${site.founder.name}, founder of Signal Ridge IT`} label="Headshot: Imhotep Yakub, natural light, business casual" ratio="4x5" sizes="(min-width: 1024px) 380px, 80vw" class="founder__photo" />
       <div>
         <p class="eyebrow">Why Signal Ridge exists</p>
         <h2 id="founder-title">An engineer who has been on your side of the ticket.</h2>
@@ -264,8 +263,6 @@ const audiences = [
           and Kesem Technology. Signal Ridge IT is the managed service he wanted to offer: security-first, honest about
           what is included, and run by people who explain things clearly.
         </p>
-        <p><span class="ph">[SHORT BIO AND PERSONAL NOTE FROM IMHOTEP: 2–3 sentences]</span></p>
-        <p><span class="ph">[CREDENTIALS TO DISPLAY, IF ANY]</span></p>
         <a class="text-link" href="/about/">More about us <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>
@@ -314,7 +311,6 @@ const audiences = [
 
   /* Founder */
   .founder { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; grid-template-columns: 1fr; }
-  @media (min-width: 900px) { .founder { grid-template-columns: 5fr 7fr; } }
-  .founder :global(.founder__photo) { max-width: 420px; box-shadow: var(--sr-shadow-lg); }
+  .founder { max-width:860px; }
 
 </style>

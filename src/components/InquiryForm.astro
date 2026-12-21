@@ -8,10 +8,12 @@ const enabled = site.formsEnabled;
 const kind = check ? 'check' : 'contact';
 const subject = check ? 'Free IT Check request' : 'Managed IT inquiry';
 ---
-<form method="post" action="/api/inquiry" aria-label={subject}>
-  {!enabled && <p class="notice">Online submissions are pending setup.
-    <a href={`mailto:${site.inquiryEmail}?subject=${encodeURIComponent(subject)}`}>{check ? 'Request your Free IT Check' : 'Send your message'} by email →</a>
-  </p>}
+{!enabled && <div class="direct">
+  <p>Tell us your company name, team size and what you’d like help with. Please leave out passwords, recovery codes and sensitive client information.</p>
+  <a class="btn btn--cta" href={`mailto:${site.inquiryEmail}?subject=${encodeURIComponent(subject)}`}>{check ? 'Request your Free IT Check' : 'Email an engineer'} →</a>
+  <p>{site.inquiryEmail} · <a href={site.phoneHref}>{site.phone}</a></p>
+</div>}
+{enabled && <form method="post" action="/api/inquiry" aria-label={subject}>
   <p>Required fields are marked *. Please leave out passwords, recovery codes and sensitive client information.</p>
   <input type="hidden" name="kind" value={kind} />
   <fieldset disabled={!enabled}>
@@ -30,9 +32,11 @@ const subject = check ? 'Free IT Check request' : 'Managed IT inquiry';
     <button class="btn btn--primary" type="submit">{check ? 'Request My Free IT Check' : 'Send Message'} <span aria-hidden="true">→</span></button>
   </fieldset>
   <small>We keep your information confidential. We won’t sell your data, send spam or add you to automated marketing campaigns. <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Use</a></small>
-</form>
+</form>}
 {enabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <style>
+  .direct { overflow-wrap:anywhere; }
+  .direct p { margin:1rem 0; }
   form { min-width:0; background:white; border-radius:var(--sr-radius-lg); box-shadow:var(--sr-shadow); padding:clamp(1rem,3vw,2.25rem); color:var(--sr-ridge-night); }
   form p, small { font-size:.9rem; line-height:1.55; color:var(--sr-muted-on-light); }
   form .notice a, form small a { color:var(--sr-deep-teal); }
